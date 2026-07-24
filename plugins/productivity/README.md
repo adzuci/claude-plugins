@@ -36,6 +36,10 @@ Use `/productivity:todo` for immediate capture, `/productivity:daily-wrapup` for
 
 Installs [budgetclaw](https://github.com/RoninForge/budgetclaw) in monitor-only mode on macOS with local Notification Center alerts. Sets a daily spend cap and fires a debounced popup when you breach it — no external services.
 
+### `/productivity:setup-ccflare`
+
+Installs the public `tombii/better-ccflare` container on macOS for a local Claude Code analytics dashboard and centralized routing. It needs no Apollo access, binds the dashboard to localhost, and disables stored request/response bodies. The packaged `/setup-ccflare` flow has not yet been tested end to end from this repository location.
+
 ### `/productivity:create-agent`
 
 Guided interview that turns a job description into a ready-to-use Claude Code skill. Answer a few questions about the agent's purpose, audience, tools, and vault access — the skill writes a `SKILL.md` in `.claude/skills/<name>/` and optionally registers the agent in your Obsidian vault under `agents/<name>.md`.
