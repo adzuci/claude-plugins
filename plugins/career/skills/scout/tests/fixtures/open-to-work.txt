@@ -1,0 +1,10 @@
+Open to work! After six years building backend services at a logistics startup, I'm looking for my next role.
+
+What I care about most is the mission: I want to work on climate or education, ideally at a nonprofit or a B Corp.
+I do my best work on backend and platform teams. I'm not looking for frontend-heavy roles.
+Remote first, then hybrid, then office if it's in Portland.
+Day to day I write Python and PostgreSQL and run things on AWS. I'm still learning Go and Kubernetes.
+I value pay transparency and a sustainable pace.
+No crypto, gambling or ad tech, please.
+
+If you know a team like that, I'd love an introduction. Thank you!

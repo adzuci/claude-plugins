@@ -48,6 +48,41 @@ B2B SaaS, Healthcare/Life Sciences, Data Platforms
 - On-site only (no remote option)
 - Security clearance required
 
+## Preferences (from [where: "told in setup" or "open-to-work post"], read YYYY-MM-DD)
+[Each line is followed by the words it came from, copied exactly. Write "Not stated" rather than guessing.]
+
+### Mission
+- climate — "I want to work on climate or education, ideally at a nonprofit or a B Corp."
+
+### Organisation type
+- nonprofit — "I want to work on climate or education, ideally at a nonprofit or a B Corp."
+
+### Rank mission first
+- yes — "What I care about most is the mission."
+
+### Values
+- pay transparency — "I value pay transparency and a sustainable pace."
+
+### Type of work: wanted
+- backend — "I do my best work on backend and platform teams."
+
+### Type of work: not wanted
+- frontend — "I'm not looking for frontend-heavy roles."
+
+### Must avoid
+- gambling — "No crypto, gambling or ad tech, please."
+
+### Location order
+1. remote — "Remote first, then hybrid, then office if it's in Portland."
+2. hybrid — "Remote first, then hybrid, then office if it's in Portland."
+3. office — "Remote first, then hybrid, then office if it's in Portland."
+
+### Stack: has
+- Python — "Day to day I write Python and PostgreSQL and run things on AWS."
+
+### Stack: learnable gaps
+- Go — "I'm still learning Go and Kubernetes."
+
 ## Watchlist Companies
 [Companies already identified as high-priority — sweep should always check these:]
 - Carrot Fertility
