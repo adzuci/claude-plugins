@@ -1,0 +1,110 @@
+{
+  "title": "Jordan's Scout Brief",
+  "headline": "Three best fits, and a way in for each",
+  "date_read": "2 Mar 2026",
+  "candidate": {
+    "first_name": "Jordan",
+    "location": "Denver, Colorado",
+    "state": "Colorado",
+    "titles": ["Senior Backend Engineer", "Staff Platform Engineer"],
+    "pay_floor_text": "$160,000 base",
+    "profile_links": ["https://www.linkedin.com/in/jordan-rivera-example"]
+  },
+  "coverage": "41 employer boards were tried and 36 answered. 212 postings matched the target titles and 18 were read in full on 2 Mar 2026.",
+  "this_week": [
+    "Ask Priya whether she would refer you at Northwind Robotics.",
+    "Ask Lumen Health's recruiter whether they hire in Colorado before you apply.",
+    "Apply to Harbor Pay on its own careers page."
+  ],
+  "best_fits": [
+    {
+      "employer": "Northwind Robotics",
+      "title": "Senior Backend Engineer, Fleet Services",
+      "location": "Denver, CO (hybrid)",
+      "posted": "11 Feb 2026",
+      "pay": "$165,000-$205,000",
+      "state_hiring": "yes",
+      "state_note": "The role is based in Denver, so Colorado hiring is certain.",
+      "summary": "Builds the services that schedule and track a fleet of warehouse robots. Python and PostgreSQL.",
+      "why_fit": [
+        "Your last four years were Python services at similar scale.",
+        "The posting asks for on-call leadership, which your profile describes."
+      ],
+      "check_first": ["Three days a week in the office. Confirm that works for you."],
+      "referral": {
+        "type": "connection",
+        "path": "One first-degree connection lists Northwind Robotics as her employer.",
+        "people": [
+          {"name": "Priya Raman", "position": "Engineering Manager", "company": "Northwind Robotics", "source": "csv", "confirmed": false}
+        ],
+        "next_step": "Ask Priya whether she is still there and would refer you."
+      },
+      "url": "https://job-boards.greenhouse.io/examplenorthwind/jobs/1000001"
+    },
+    {
+      "employer": "Lumen Health",
+      "title": "Staff Platform Engineer",
+      "location": "Remote, United States",
+      "posted": "20 Feb 2026",
+      "pay": "$190,000-$240,000",
+      "state_hiring": "unknown",
+      "state_note": "The posting says 'remote in select states' and does not list them.",
+      "summary": "Owns the deploy pipeline and shared libraries for forty product engineers.",
+      "why_fit": [
+        "Platform work whose users are other engineers matches your current team.",
+        "The posting names Kubernetes and Terraform, both on your profile."
+      ],
+      "check_first": ["Ask the recruiter whether Colorado is on the list of states before you spend time."],
+      "referral": {
+        "type": "none",
+        "path": "No connection lists Lumen Health. Search your second-degree connections for the company name.",
+        "people": [],
+        "next_step": "Send one person the short friend-of-a-friend note, or apply directly."
+      },
+      "url": "https://jobs.ashbyhq.com/examplelumen/2c1f0f6e-0000-4000-8000-000000000001"
+    },
+    {
+      "employer": "Harbor Pay",
+      "title": "Senior Software Engineer, Ledger",
+      "location": "Remote, United States",
+      "posted": "",
+      "pay": "",
+      "state_hiring": "yes",
+      "state_note": "The careers page lists Colorado among the states where it employs people.",
+      "summary": "Double-entry ledger services for a payments company. Go and PostgreSQL.",
+      "why_fit": [
+        "You have built accounting-grade data services before.",
+        "The posting accepts strong Python engineers willing to learn Go."
+      ],
+      "check_first": ["Pay is not posted. Colorado law requires a range, so ask for it in the first call."],
+      "referral": {
+        "type": "none",
+        "path": "No connection lists Harbor Pay.",
+        "people": [],
+        "next_step": "Apply on the posting."
+      },
+      "url": "https://jobs.lever.co/exampleharbor/7f3c2c1a-0000-4000-8000-000000000002"
+    }
+  ],
+  "more_roles": [
+    {
+      "employer": "Northwind Robotics",
+      "title": "Staff Engineer, Platform",
+      "location": "Denver, CO (hybrid)",
+      "pay": "$195,000-$245,000",
+      "state_hiring": "yes",
+      "url": "https://job-boards.greenhouse.io/examplenorthwind/jobs/1000002",
+      "note": "Asks for 10+ years. A stretch on level."
+    }
+  ],
+  "not_covered": [
+    {"what": "Workday employers (3 tried)", "why": "Their job search refused automated reads. Search these three careers sites by hand."},
+    {"what": "2 Greenhouse boards", "why": "No answer on the day. The board name may have changed."}
+  ],
+  "run": {
+    "connections_csv": true,
+    "connections_rows": 640,
+    "apollo": {"requested": false, "offered_lookups": 0, "consent": "not requested", "credits_spent": 0},
+    "output": "html"
+  }
+}
