@@ -6,7 +6,7 @@
 
 Public Claude Code and Codex plugins for local-first AI workflows.
 
-The flagship plugin is **`memory`**: a setup skill for creating a local, git-backed Obsidian vault that captures durable notes from AI working sessions. The **`productivity`** plugin builds on that vault with task capture, session hygiene, daily planning, and a weekly AI coach; **`learning`** adds a weekly engineering self-retro that reflects your own work back as a ranked learning plan; **`career`** adds a job-market intelligence sweep; **`local-ai`** helps experiment with local models across hardware you control; and **`house`** runs a weekly house-manager agent over your email, calendar, and Nest thermostats.
+The flagship plugin is **`memory`**: a setup skill for creating a local, git-backed Obsidian vault that captures durable notes from AI working sessions. The **`productivity`** plugin builds on that vault with task capture, session hygiene, daily planning, and a weekly AI coach; **`learning`** adds a weekly engineering self-retro that reflects your own work back as a ranked learning plan; **`career`** adds a job-market intelligence sweep and a job scout that finds a referral path for each best-fit role; **`local-ai`** helps experiment with local models across hardware you control; and **`house`** runs a weekly house-manager agent over your email, calendar, and Nest thermostats.
 
 The [companion site](https://adzuci.github.io/claude-plugins/) has a post per plugin: [Memory as reliability practice](https://adzuci.github.io/claude-plugins/memory.html) · [An operating loop for AI-assisted work](https://adzuci.github.io/claude-plugins/productivity.html) · [Reflecting your own work back as a learning plan](https://adzuci.github.io/claude-plugins/learning.html) · [Two Macs, one local model pool](https://adzuci.github.io/claude-plugins/local-ai.html)
 
@@ -195,7 +195,11 @@ plugins/
       self-retro/          # SKILL.md, parse_sessions.py, references/, agents/, tests/
       learning-setup/      # SKILL.md, agents/
   career/
-    skills/market-sweep/
+    .claude-plugin/plugin.json
+    .codex-plugin/plugin.json
+    skills/
+      market-sweep/        # SKILL.md, references/
+      scout/               # SKILL.md, scripts/, examples/, evals/, agents/, tests/
   house/
     .claude-plugin/plugin.json
     .codex-plugin/plugin.json
