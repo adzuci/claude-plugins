@@ -1,0 +1,132 @@
+{
+ "results": {
+  "jobs": [
+   {
+    "compensation_public": true,
+    "featured": false,
+    "compensation_amount_max_cents": 17500000,
+    "searchable_locations": [
+     "Remote"
+    ],
+    "created_at": 1771286400,
+    "weight": 0,
+    "compensation_amount_min_cents": 14500000,
+    "source": "career_page",
+    "title": "Senior Backend Engineer",
+    "work_mode": "remote",
+    "url": "https://job-boards.greenhouse.io/exampletidewater/jobs/2000001",
+    "skills": [
+     "Python",
+     "PostgreSQL"
+    ],
+    "location_details": [],
+    "compensation_offers_equity": null,
+    "compensation_currency": "USD",
+    "compensation_period": "year",
+    "organization": {
+     "stage": "other",
+     "logo_url": "https://cdn.example.org/logo-1",
+     "topics": [
+      "Climate"
+     ],
+     "name": "Tidewater Climate Lab",
+     "head_count": 3,
+     "id": 9001,
+     "industry_tags": [
+      "Environmental Services",
+      "Software"
+     ],
+     "slug": "tidewater-climate-lab"
+    },
+    "locations": [
+     "Remote"
+    ],
+    "has_description": true,
+    "slug": "700001-senior-backend-engineer",
+    "seniority": "senior",
+    "id": 700001
+   },
+   {
+    "compensation_public": true,
+    "featured": false,
+    "compensation_amount_max_cents": null,
+    "searchable_locations": [
+     "Portland, OR, USA"
+    ],
+    "created_at": 1771372800,
+    "weight": 0,
+    "compensation_amount_min_cents": null,
+    "source": "career_page",
+    "title": "Platform Engineer",
+    "work_mode": "hybrid",
+    "url": "https://jobs.lever.co/exampleopenclassroom/5a1d0c1e-0000-4000-8000-000000000003",
+    "skills": [
+     "Kubernetes"
+    ],
+    "location_details": [],
+    "compensation_offers_equity": null,
+    "compensation_currency": null,
+    "compensation_period": "period_not_defined",
+    "organization": {
+     "stage": "other",
+     "logo_url": "https://cdn.example.org/logo-2",
+     "topics": [
+      "Education"
+     ],
+     "name": "Open Classroom Project",
+     "head_count": 3,
+     "id": 9002,
+     "industry_tags": [
+      "Education",
+      "Software"
+     ],
+     "slug": "open-classroom-project"
+    },
+    "locations": [
+     "Portland, OR, USA"
+    ],
+    "has_description": true,
+    "slug": "700002-platform-engineer",
+    "seniority": "mid_senior",
+    "id": 700002
+   },
+   {
+    "compensation_public": true,
+    "featured": false,
+    "compensation_amount_max_cents": null,
+    "searchable_locations": [],
+    "created_at": 1771459200,
+    "weight": 0,
+    "compensation_amount_min_cents": null,
+    "source": "career_page",
+    "title": "Community Programs Lead",
+    "work_mode": "on_site",
+    "url": "https://lanternliteracy.example.org/careers/community-programs-lead",
+    "skills": [],
+    "location_details": [],
+    "compensation_offers_equity": null,
+    "compensation_currency": null,
+    "compensation_period": "period_not_defined",
+    "organization": {
+     "stage": "other",
+     "logo_url": "https://cdn.example.org/logo-3",
+     "topics": [],
+     "name": "Lantern Literacy",
+     "head_count": 3,
+     "id": 9003,
+     "industry_tags": [
+      "Education",
+      "Training"
+     ],
+     "slug": "lantern-literacy"
+    },
+    "locations": [],
+    "has_description": true,
+    "slug": "700003-community-programs-lead",
+    "seniority": null,
+    "id": 700003
+   }
+  ],
+  "count": 3
+ }
+}

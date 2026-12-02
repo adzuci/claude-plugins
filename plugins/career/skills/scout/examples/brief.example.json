@@ -6,11 +6,17 @@
     "first_name": "Jordan",
     "location": "Denver, Colorado",
     "state": "Colorado",
-    "titles": ["Senior Backend Engineer", "Staff Platform Engineer"],
+    "titles": [
+      "Senior Backend Engineer",
+      "Staff Platform Engineer"
+    ],
     "pay_floor_text": "$160,000 base",
-    "profile_links": ["https://www.linkedin.com/in/jordan-rivera-example"]
+    "profile_links": [
+      "https://www.linkedin.com/in/jordan-rivera-example"
+    ]
   },
   "coverage": "41 employer boards were tried and 36 answered. 212 postings matched the target titles and 18 were read in full on 2 Mar 2026.",
+  "ranked_by": "Ranked by work type first, then location, mission, stack and values. Jordan did not ask for mission to come first.",
   "this_week": [
     "Ask Priya whether she would refer you at Northwind Robotics.",
     "Ask Lumen Health's recruiter whether they hire in Colorado before you apply.",
@@ -26,16 +32,31 @@
       "state_hiring": "yes",
       "state_note": "The role is based in Denver, so Colorado hiring is certain.",
       "summary": "Builds the services that schedule and track a fleet of warehouse robots. Python and PostgreSQL.",
+      "criteria_tags": [
+        "Mission: no match with what you named. Does: warehouse robots. Nonprofit: no (its About page). B Corp: no (B Corp directory, read 2 Mar 2026).",
+        "Work type: match. The title names backend, and the posting text is about services and databases.",
+        "Values: nothing in the posting speaks to your values.",
+        "Location: hybrid in Denver, your second choice of two.",
+        "Stack: has Python and PostgreSQL. No learnable gap named."
+      ],
       "why_fit": [
         "Your last four years were Python services at similar scale.",
         "The posting asks for on-call leadership, which your profile describes."
       ],
-      "check_first": ["Three days a week in the office. Confirm that works for you."],
+      "check_first": [
+        "Three days a week in the office. Confirm that works for you."
+      ],
       "referral": {
         "type": "connection",
         "path": "One first-degree connection lists Northwind Robotics as her employer.",
         "people": [
-          {"name": "Priya Raman", "position": "Engineering Manager", "company": "Northwind Robotics", "source": "csv", "confirmed": false}
+          {
+            "name": "Priya Raman",
+            "position": "Engineering Manager",
+            "company": "Northwind Robotics",
+            "source": "csv",
+            "confirmed": false
+          }
         ],
         "next_step": "Ask Priya whether she is still there and would refer you."
       },
@@ -54,7 +75,9 @@
         "Platform work whose users are other engineers matches your current team.",
         "The posting names Kubernetes and Terraform, both on your profile."
       ],
-      "check_first": ["Ask the recruiter whether Colorado is on the list of states before you spend time."],
+      "check_first": [
+        "Ask the recruiter whether Colorado is on the list of states before you spend time."
+      ],
       "referral": {
         "type": "none",
         "path": "No connection lists Lumen Health. Search your second-degree connections for the company name.",
@@ -76,7 +99,9 @@
         "You have built accounting-grade data services before.",
         "The posting accepts strong Python engineers willing to learn Go."
       ],
-      "check_first": ["Pay is not posted. Colorado law requires a range, so ask for it in the first call."],
+      "check_first": [
+        "Pay is not posted. Colorado law requires a range, so ask for it in the first call."
+      ],
       "referral": {
         "type": "none",
         "path": "No connection lists Harbor Pay.",
@@ -98,13 +123,24 @@
     }
   ],
   "not_covered": [
-    {"what": "Workday employers (3 tried)", "why": "Their job search refused automated reads. Search these three careers sites by hand."},
-    {"what": "2 Greenhouse boards", "why": "No answer on the day. The board name may have changed."}
+    {
+      "what": "Workday employers (3 tried)",
+      "why": "Their job search refused automated reads. Search these three careers sites by hand."
+    },
+    {
+      "what": "2 Greenhouse boards",
+      "why": "No answer on the day. The board name may have changed."
+    }
   ],
   "run": {
     "connections_csv": true,
     "connections_rows": 640,
-    "apollo": {"requested": false, "offered_lookups": 0, "consent": "not requested", "credits_spent": 0},
+    "apollo": {
+      "requested": false,
+      "offered_lookups": 0,
+      "consent": "not requested",
+      "credits_spent": 0
+    },
     "output": "html"
   }
 }
