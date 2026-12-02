@@ -19,6 +19,9 @@ Copy this file to `<vault>/career/search-criteria.md` and fill in your values. T
 ## Location
 Remote US only
 
+## Home State
+[The US state you live in, e.g. Colorado. Used to check whether a "Remote US" role can actually hire you.]
+
 ## Compensation Floor
 $150,000+ base (or leadership title if comp not listed)
 
