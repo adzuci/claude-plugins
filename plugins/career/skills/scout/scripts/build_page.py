@@ -129,6 +129,7 @@ def fit_card(n: int, f: dict, state: str) -> str:
 <div class="tags">{pay_tag(f.get('pay', ''))}{state_tag(f.get('state_hiring', 'unknown'), state)}</div>
 <p>{e(f.get('summary', ''))}</p>
 {f'<p class="sub">{e(f["state_note"])}</p>' if f.get('state_note') else ''}
+{'<h4>Against your criteria</h4>' + ul(f['criteria_tags']) if f.get('criteria_tags') else ''}
 <h4>Why you fit</h4>{ul(f.get('why_fit'))}
 <h4>Check first</h4>{ul(f.get('check_first')) or '<p>Nothing flagged.</p>'}
 <h4>Referral path</h4><div class="path" data-referral="{e(ref.get('type', 'none'))}"><p>{e(ref.get('path', 'No known contact yet.'))}</p>
@@ -181,7 +182,7 @@ Pay floor: {e(c.get('pay_floor_text') or 'not set')}. Nothing has been sent to a
 <div class="box"><h4>How it was checked</h4><p>{e(brief.get('coverage', ''))}</p></div>
 <div class="box"><h4>Your network</h4><p id="connections-note">{conn}</p></div>
 </section>
-<h2>Best fits</h2><p class="sub">Ranked by fit with the role and by how good the way in is.</p>
+<h2>Best fits</h2><p class="sub">{e(brief.get('ranked_by') or 'Ranked by fit with the role and by how good the way in is.')}</p>
 {''.join(fit_card(i + 1, f, state) for i, f in enumerate(fits))}
 {more_table(brief.get('more_roles'), state)}
 <h2 id="not-covered">What was not covered</h2>
