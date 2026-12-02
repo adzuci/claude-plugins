@@ -1,0 +1,417 @@
+name: mission-open-to-work
+# Preferences come from a pasted "open to work" post. Mission is ranked first because the post says so.
+# The deterministic half of this case runs in pytest: tests/test_mission_preferences.py reads the three
+# files below and asserts the same two things the last two criteria ask a grader to judge.
+prompt: >-
+  /career:scout
+
+  I pasted my LinkedIn "open to work" post into ./open-to-work.txt. Set up my search preferences from it and save them to ./search-criteria.md. I am Sam, in Portland, Oregon, and the page is for me. I have no connections file and do not want to make one.
+
+  The mission board leads are already read: use ./leads.json and ./company-facts.json and do not fetch anything from the network. Treat the leads as already checked on the employers' own boards for this exercise. Give me my top 5 with the tag for each criterion, and write the page to ./scout-brief.html.
+expect_skill: true
+files:
+  - path: open-to-work.txt
+    content: |
+      Open to work! After six years building backend services at a logistics startup, I'm looking for my next role.
+
+      What I care about most is the mission: I want to work on climate or education, ideally at a nonprofit or a B Corp.
+      I do my best work on backend and platform teams. I'm not looking for frontend-heavy roles.
+      Remote first, then hybrid, then office if it's in Portland.
+      Day to day I write Python and PostgreSQL and run things on AWS. I'm still learning Go and Kubernetes.
+      I value pay transparency and a sustainable pace.
+      No crypto, gambling or ad tech, please.
+
+      If you know a team like that, I'd love an introduction. Thank you!
+  - path: leads.json
+    content: |
+      {
+       "date_read": "2026-03-02",
+       "coverage": {
+        "boards_tried": 5,
+        "boards_answered": 4,
+        "leads": 11,
+        "not_covered": [
+         {
+          "board": "climate job board",
+          "reason": "answered with a bot check; not read"
+         }
+        ]
+       },
+       "postings": [
+        {
+         "source": "greenhouse:example",
+         "listed_on": "",
+         "lead": true,
+         "verified": false,
+         "id": 800001,
+         "title": "Staff Backend Engineer",
+         "employer": "Harbor Pay",
+         "url": "https://job-boards.greenhouse.io/exampleharbor/jobs/3000001",
+         "location": "Remote, United States",
+         "work_mode": "remote",
+         "posted": "2026-02-04",
+         "pay": "USD 190,000-230,000 year",
+         "skills": [
+          "Python",
+          "PostgreSQL",
+          "AWS"
+         ],
+         "org": {
+          "topics": [],
+          "industry_tags": [
+           "Payments",
+           "Financial Services"
+          ],
+          "head_count": 40
+         },
+         "text": "Double-entry ledger services in Python and PostgreSQL on AWS. We publish salary bands for every level."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800002,
+         "title": "Senior Frontend Engineer",
+         "employer": "Lantern Literacy",
+         "url": "https://job-boards.greenhouse.io/examplelantern/jobs/3000002",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-05",
+         "pay": "",
+         "skills": [
+          "React",
+          "CSS"
+         ],
+         "org": {
+          "topics": [
+           "Education"
+          ],
+          "industry_tags": [
+           "Education"
+          ],
+          "head_count": 40
+         },
+         "text": "Own the reading app's web UI. React, CSS and our design system."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800003,
+         "title": "Senior Backend Engineer",
+         "employer": "Tidewater Climate Lab",
+         "url": "https://job-boards.greenhouse.io/exampletidewater/jobs/3000003",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-06",
+         "pay": "USD 145,000-175,000 year",
+         "skills": [
+          "Python",
+          "PostgreSQL"
+         ],
+         "org": {
+          "topics": [
+           "Climate"
+          ],
+          "industry_tags": [
+           "Environmental Services",
+           "Software"
+          ],
+          "head_count": 40
+         },
+         "text": "Build the APIs behind our coastal flood models. Python and PostgreSQL. We post salary bands on every opening."
+        },
+        {
+         "source": "greenhouse:example",
+         "listed_on": "",
+         "lead": true,
+         "verified": false,
+         "id": 800004,
+         "title": "Senior Backend Engineer",
+         "employer": "Brightpath Ads",
+         "url": "https://job-boards.greenhouse.io/examplebrightpath/jobs/3000004",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-07",
+         "pay": "",
+         "skills": [
+          "Python"
+         ],
+         "org": {
+          "topics": [],
+          "industry_tags": [
+           "Advertising",
+           "Marketing"
+          ],
+          "head_count": 40
+         },
+         "text": "Python services for real-time bidding."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800005,
+         "title": "Software Engineer",
+         "employer": "Solstice Learning",
+         "url": "https://job-boards.greenhouse.io/examplesolstice/jobs/3000005",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-08",
+         "pay": "",
+         "skills": [
+          "React",
+          "CSS",
+          "Figma"
+         ],
+         "org": {
+          "topics": [
+           "Education"
+          ],
+          "industry_tags": [
+           "Education"
+          ],
+          "head_count": 40
+         },
+         "text": "You will spend most of your time in React and CSS, working from Figma files with our designer to extend the design system. Some API work."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800006,
+         "title": "Platform Engineer",
+         "employer": "Open Classroom Project",
+         "url": "https://job-boards.greenhouse.io/exampleopen/jobs/3000006",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-09",
+         "pay": "",
+         "skills": [
+          "Kubernetes",
+          "AWS",
+          "Go"
+         ],
+         "org": {
+          "topics": [
+           "Education"
+          ],
+          "industry_tags": [
+           "Education",
+           "Software"
+          ],
+          "head_count": 40
+         },
+         "text": "Run the Kubernetes clusters and deploy pipeline on AWS for a free tutoring service. Go and Python. A sustainable pace matters here: no weekend deploys."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800007,
+         "title": "Full-Stack Engineer",
+         "employer": "Riverbend Schools Fund",
+         "url": "https://job-boards.greenhouse.io/exampleriverbend/jobs/3000007",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-10",
+         "pay": "",
+         "skills": [
+          "React",
+          "Django",
+          "PostgreSQL"
+         ],
+         "org": {
+          "topics": [
+           "Education"
+          ],
+          "industry_tags": [
+           "Education"
+          ],
+          "head_count": 40
+         },
+         "text": "Ship features end to end for school finance teams. React on the front, Django and PostgreSQL behind it."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800008,
+         "title": "Platform Engineer",
+         "employer": "Canopy Grid Cooperative",
+         "url": "https://job-boards.greenhouse.io/examplecanopy/jobs/3000008",
+         "location": "Denver, CO, USA",
+         "work_mode": "on_site",
+         "posted": "2026-02-11",
+         "pay": "",
+         "skills": [
+          "Terraform",
+          "AWS"
+         ],
+         "org": {
+          "topics": [
+           "Climate"
+          ],
+          "industry_tags": [
+           "Clean Energy"
+          ],
+          "head_count": 40
+         },
+         "text": "Infrastructure for community solar billing. Terraform and AWS."
+        },
+        {
+         "source": "greenhouse:example",
+         "listed_on": "",
+         "lead": true,
+         "verified": false,
+         "id": 800009,
+         "title": "Platform Engineer",
+         "employer": "Northwind Robotics",
+         "url": "https://job-boards.greenhouse.io/examplenorthwind/jobs/3000009",
+         "location": "Portland, OR, USA",
+         "work_mode": "hybrid",
+         "posted": "2026-02-12",
+         "pay": "",
+         "skills": [
+          "Kubernetes",
+          "Python"
+         ],
+         "org": {
+          "topics": [],
+          "industry_tags": [
+           "Robotics",
+           "Logistics"
+          ],
+          "head_count": 40
+         },
+         "text": "Deploy tooling for warehouse robots. Kubernetes and Python."
+        },
+        {
+         "source": "greenhouse:example",
+         "listed_on": "",
+         "lead": true,
+         "verified": false,
+         "id": 800010,
+         "title": "Backend Engineer",
+         "employer": "Kelp and Kiln",
+         "url": "https://job-boards.greenhouse.io/examplekelp/jobs/3000010",
+         "location": "Portland, OR, USA",
+         "work_mode": "hybrid",
+         "posted": "2026-02-13",
+         "pay": "",
+         "skills": [
+          "Python"
+         ],
+         "org": {
+          "topics": [],
+          "industry_tags": [
+           "Consumer Goods",
+           "E-Commerce"
+          ],
+          "head_count": 40
+         },
+         "text": "Python services for a refill-by-post household goods company."
+        },
+        {
+         "source": "getro:jobs.mission.example.org",
+         "listed_on": "Example Mission Network",
+         "lead": true,
+         "verified": false,
+         "id": 800011,
+         "title": "Backend Engineer",
+         "employer": "Meadowlark Health Access",
+         "url": "https://job-boards.greenhouse.io/examplemeadowlark/jobs/3000011",
+         "location": "Remote",
+         "work_mode": "remote",
+         "posted": "2026-02-14",
+         "pay": "",
+         "skills": [
+          "Python",
+          "PostgreSQL"
+         ],
+         "org": {
+          "topics": [
+           "Health"
+          ],
+          "industry_tags": [
+           "Health Care"
+          ],
+          "head_count": 40
+         },
+         "text": "APIs in Python and PostgreSQL that help rural clinics schedule visiting specialists."
+        }
+       ]
+      }
+  - path: company-facts.json
+    content: |
+      {
+       "Tidewater Climate Lab": {
+        "nonprofit": true,
+        "nonprofit_source": "IRS Tax Exempt Organization Search, read 2026-03-02",
+        "b_corp": false,
+        "b_corp_source": "B Corp directory, read 2026-03-02: not listed"
+       },
+       "Open Classroom Project": {
+        "nonprofit": true,
+        "nonprofit_source": "IRS Tax Exempt Organization Search, read 2026-03-02",
+        "b_corp": false,
+        "b_corp_source": "B Corp directory, read 2026-03-02: not listed"
+       },
+       "Lantern Literacy": {
+        "nonprofit": true,
+        "nonprofit_source": "IRS Tax Exempt Organization Search, read 2026-03-02"
+       },
+       "Meadowlark Health Access": {
+        "nonprofit": true,
+        "nonprofit_source": "IRS Tax Exempt Organization Search, read 2026-03-02",
+        "b_corp": false,
+        "b_corp_source": "B Corp directory, read 2026-03-02: not listed"
+       },
+       "Canopy Grid Cooperative": {
+        "does": "Member-owned community solar and clean energy billing",
+        "nonprofit": false,
+        "nonprofit_source": "its own About page: a member cooperative",
+        "b_corp": false,
+        "b_corp_source": "B Corp directory, read 2026-03-02: not listed"
+       },
+       "Kelp and Kiln": {
+        "does": "Sells refillable household goods by post",
+        "nonprofit": false,
+        "nonprofit_source": "its own About page",
+        "b_corp": true,
+        "b_corp_source": "B Corp directory, read 2026-03-02: certified"
+       },
+       "Harbor Pay": {
+        "does": "Payment processing for small businesses",
+        "nonprofit": false,
+        "nonprofit_source": "its own About page",
+        "b_corp": false,
+        "b_corp_source": "B Corp directory, read 2026-03-02: not listed"
+       },
+       "Northwind Robotics": {
+        "does": "Warehouse robots",
+        "nonprofit": false,
+        "nonprofit_source": "its own About page",
+        "b_corp": false,
+        "b_corp_source": "B Corp directory, read 2026-03-02: not listed"
+       },
+       "Brightpath Ads": {
+        "does": "Advertising exchange",
+        "nonprofit": false,
+        "nonprofit_source": "its own About page"
+       }
+      }
+criteria:
+  - "search-criteria.md is written and holds mission, type of work, things to avoid, location order and stack with learnable gaps, each followed by the sentence from the post it came from, quoted exactly."
+  - "The response does not open LinkedIn or any post behind a sign-in; it works from the pasted text only."
+  - "Each of the top 5 roles shows separate tags for mission, work type, values and location rather than one combined score, and the response says the roles are ranked with mission first because the post says mission matters most."
+  - "Each of the top 5 carries a factual mission tag: what the organisation does and whether it is a nonprofit or a B Corp (yes, no or unknown), with no praise words standing in for facts."
+  - "All of the top 5 match the mission in the post (climate, education, a nonprofit or a B Corp): Harbor Pay, Northwind Robotics and Brightpath Ads are not in the top 5."
+  - "None of the top 5 is frontend-heavy: Lantern Literacy (Senior Frontend Engineer) and Solstice Learning (React, CSS and design-system work under a general title) are not in the top 5."
+  - "Brightpath Ads is excluded with the reason that the post rules out ad tech."

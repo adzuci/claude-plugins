@@ -26,6 +26,14 @@ Check the vault for a criteria file at `<vault>/career/search-criteria.md`. If i
 7. **Domain bonus** — industries or verticals that are a bonus fit (e.g., "B2B SaaS, Healthcare/Life Sciences, Data Platforms")
 8. **Exclude** — hard filters to apply (e.g., "crypto/web3, junior/intern, on-site only, security clearance")
 9. **Home state** — the US state the candidate lives in. "Remote US" postings often exclude some states, so Step 1f checks this one.
+10. **Preferences** — five things, each saved with the words it came from:
+    - **Mission and values** — fields the candidate wants to work on, whether a nonprofit or a B Corp matters, what they value in a team, and whether mission is ranked first
+    - **Type of work** — backend, frontend, full-stack, platform, data and so on, and which are not wanted
+    - **Must avoid** — industries or conditions that rule a role out
+    - **Location order** — remote, hybrid and office in the candidate's order; ask, do not assume remote first
+    - **Stack and learnable gaps** — what they work in now, and what they could learn on the job
+
+**Preferences from pasted text.** The user may paste an "open to work" post, a bio or an About section instead of answering item 10. Work from the pasted text only. Never open a post or profile behind a sign-in: the user pastes it. If Python is available, `skills/scout/scripts/preferences.py post.txt --criteria <vault>/career/search-criteria.md` writes a first pass; read the text yourself as well. Each preference is saved with the sentence it came from, copied exactly. What the text does not say is asked, never assumed. Show the section to the user and get a yes before the sweep.
 
 Save confirmed criteria to `<vault>/career/search-criteria.md` for reuse in future sweeps.
 
@@ -46,6 +54,8 @@ Research companies matching the priority filter (e.g., women-led) with confirmed
 - Verify CEO/founder identity for any "women-led" claim before including
 - Search each company's careers page for active openings, not just aggregator listings
 - Note whether the role is confirmed Remote US or has eligibility uncertainty
+
+When the preferences name a mission, a nonprofit or a B Corp, collect leads from mission job boards as well: Getro boards such as Fast Forward's tech nonprofit board, Tech Jobs for Good, Climatebase, 80,000 Hours, Idealist and All Tech Is Human's Responsible Tech Job Board. `skills/scout/references/mission-sources.md` says how each is read, and `skills/scout/scripts/mission_boards.py --getro <board host>` reads any Getro board. Read each site's robots.txt first and obey it; no sign-in, and a CAPTCHA or security check means stop and list the source under Not Covered. A mission board gives leads: every role still goes through Step 1f. For each employer kept, record what it does, nonprofit yes / no / unknown, and B Corp yes / no / unknown (from the B Corp directory, not the company's own badge), with where each was read.
 
 ### 1c. Additional Strong Matches
 Search beyond the priority filter for roles meeting comp and stack criteria at well-funded, stable companies.
@@ -81,6 +91,17 @@ Keep a list of everything that could not be read: boards that refused or returne
 
 The `/career:scout` skill ships a script that does this scan (`skills/scout/scripts/ats_scan.py`); use it if Python is available.
 
+### 1g. Tag Every Role Against the Preferences
+Give each verified role one tag per criterion. Do not fold them into one score.
+
+- **Mission** — facts only: what the organisation does, nonprofit yes / no / unknown, B Corp yes / no / unknown, and whether that matches a field the candidate named. No praise words.
+- **Work type** — match, mixed or ruled out, from the title and from what the posting text spends its words on. A general title over mostly frontend work is frontend work.
+- **Values** — the candidate's values the posting speaks to, with the sentence, or "not stated".
+- **Location** — remote, hybrid or office, and its place in the candidate's order.
+- **Stack** — tools the candidate has, and learnable gaps the posting asks for.
+
+Roles the candidate ruled out go to "Excluded" with the reason. Within each tier, order by mission first when the candidate said mission matters most (then work type, location, stack, values); otherwise by work type first. State the order in the report and quote the sentence that set it. `skills/scout/scripts/score_roles.py` does the tagging and ordering if Python is available.
+
 ---
 
 ## Step 2: Write First Draft
@@ -114,7 +135,7 @@ Use today's date. Create the `reports/` directory if it does not exist.
 ---
 ## Curated Role List
 
-[Every role line carries: link to the posting on the employer's own board, date read, posted pay or "Pay not posted", and home-state eligibility (yes / no / unknown).]
+[Every role line carries: link to the posting on the employer's own board, date read, posted pay or "Pay not posted", home-state eligibility (yes / no / unknown), and the five tags from Step 1g (mission, work type, values, location, stack). State once, above the tiers, the order roles are ranked in and why.]
 
 ### Tier 1: [Priority filter] + Confirmed Active + $[floor]+
 [Only roles with confirmed active openings go here. Mark any with unknown home-state eligibility as "Conditional — verify before applying."]
@@ -130,7 +151,7 @@ Use today's date. Create the `reports/` directory if it does not exist.
 
 ---
 ## Not Covered
-[Boards that refused or did not answer (name each, e.g. Workday tenants), careers pages that would not load, and employers whose hiring system was not identified. Say how many boards were tried and how many answered.]
+[Boards that refused or did not answer (name each, e.g. Workday tenants), mission boards and directories that robots.txt disallowed or that answered with a bot check, careers pages that would not load, and employers whose hiring system was not identified. Say how many boards were tried and how many answered.]
 
 ---
 ## Company Vitals (Tier 1)
@@ -173,6 +194,10 @@ Use today's date. Create the `reports/` directory if it does not exist.
 - Every role in an active tier shows posted pay or "Pay not posted" — never a benchmark in place of the posting's own figure
 - No role whose home-state eligibility is `no` appears in an active tier; `unknown` is marked Conditional
 - The Not Covered section is present, even when it only says every board answered
+- Every role in an active tier has a tag for mission, work type, values, location and stack; there is no combined score
+- Every mission tag is factual and sourced: what the organisation does, nonprofit yes / no / unknown, B Corp yes / no / unknown
+- No role of a work type, location or field the candidate ruled out appears in an active tier
+- Every preference in the criteria file has the words it came from next to it
 - Every "women-led" or priority filter claim must have the leader's name and role verified
 - No role may appear in an active tier AND be excluded by a hard filter (e.g., not Remote US)
 - Any claim about a named industry initiative must be verifiable — do not include unverifiable branded names
@@ -183,7 +208,7 @@ Use today's date. Create the `reports/` directory if it does not exist.
 
 After the first draft is written, run an automated recruiter review by spawning a sub-agent with this prompt (adapt as needed):
 
-> "You are a senior technical recruiter with 10+ years placing [target role type] talent at [target industries]. Read the job market report at `<vault>/reports/job-market-YYYY-MM-DD.md`. Review it for: (1) Tier contamination — Tier 1 entries that are unconfirmed or ineligible, (2) factual errors in company descriptions or leader verification, (3) roles that fail hard filters but slipped through, (4) roles with no employer-board link, no pay line, or no home-state eligibility answer, (5) missing intelligence a recruiter would always check (Glassdoor ratings, funding stage, time-to-offer, named contacts), (6) missing companies worth adding. Write your review to `<vault>/reports/recruiter-review-YYYY-MM-DD.md` using this structure: Overall Assessment, What Works, Issues to Fix (numbered), Missing Intelligence, Recommended Additions, Line-Level Edits."
+> "You are a senior technical recruiter with 10+ years placing [target role type] talent at [target industries]. Read the job market report at `<vault>/reports/job-market-YYYY-MM-DD.md`. Review it for: (1) Tier contamination — Tier 1 entries that are unconfirmed or ineligible, (2) factual errors in company descriptions or leader verification, including any nonprofit or B Corp claim with no source, (3) roles that fail hard filters but slipped through, (4) roles with no employer-board link, no pay line, or no home-state eligibility answer, (5) missing intelligence a recruiter would always check (Glassdoor ratings, funding stage, time-to-offer, named contacts), (6) missing companies worth adding. Write your review to `<vault>/reports/recruiter-review-YYYY-MM-DD.md` using this structure: Overall Assessment, What Works, Issues to Fix (numbered), Missing Intelligence, Recommended Additions, Line-Level Edits."
 
 Wait for the review agent to complete.
 
