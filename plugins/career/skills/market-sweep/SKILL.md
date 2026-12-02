@@ -25,6 +25,7 @@ Check the vault for a criteria file at `<vault>/career/search-criteria.md`. If i
 6. **Priority filter** — any company type to weight highest (e.g., "Women-led companies: CEO/Co-founder/significant exec")
 7. **Domain bonus** — industries or verticals that are a bonus fit (e.g., "B2B SaaS, Healthcare/Life Sciences, Data Platforms")
 8. **Exclude** — hard filters to apply (e.g., "crypto/web3, junior/intern, on-site only, security clearance")
+9. **Home state** — the US state the candidate lives in. "Remote US" postings often exclude some states, so Step 1f checks this one.
 
 Save confirmed criteria to `<vault>/career/search-criteria.md` for reuse in future sweeps.
 
@@ -59,6 +60,27 @@ Search beyond the priority filter for roles meeting comp and stack criteria at w
 - Any comp compression or expansion signals
 - Negotiation considerations (location calibration, sign-on trends, equity changes)
 
+### 1f. Verify Every Role on the Employer's Own Hiring Board
+A role goes in an active tier only after it has been read on the employer's own hiring board on the day of the sweep. Aggregators and search results are leads, not proof: they keep closed roles and tag remote jobs with a city.
+
+Most employers publish their board as a public feed. The posting links on the careers page show which system is in use:
+
+| System | Public feed |
+| --- | --- |
+| Greenhouse | `https://boards-api.greenhouse.io/v1/boards/<id>/jobs?content=true&pay_transparency=true` |
+| Ashby | `https://api.ashbyhq.com/posting-api/job-board/<id>?includeCompensation=true` |
+| Lever | `https://api.lever.co/v0/postings/<id>?mode=json` |
+| Workday | `https://<tenant>.wd<N>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs` (POST search; many tenants refuse) |
+
+For each role, record from the posting itself:
+- **Link and first-posted date.** Flag anything older than about four months as "confirm it is still being filled".
+- **Pay transparency.** Take pay from the posting's pay field (Greenhouse `pay_input_ranges`, Ashby `compensation`, Lever `salaryRange`) or a range written in the text. Several ranges usually mean location tiers: give the span and say so. If there is none, write "Pay not posted". Benchmarks from Step 1e never stand in for a role's own posted pay.
+- **Home-state eligibility.** `yes` if the role sits in the candidate's state, the posting or careers page lists the state, or the employer says it hires in every US state. `no` if the posting lists states and this one is missing. Otherwise `unknown`: "Remote, US" alone is unknown. Ignore legal notices that happen to name a state.
+
+Keep a list of everything that could not be read: boards that refused or returned nothing (Workday tenants often do), careers pages that would not load, and employers whose system was not identified. It goes in the report's "Not Covered" section so the reader knows where to look by hand.
+
+The `/career:scout` skill ships a script that does this scan (`skills/scout/scripts/ats_scan.py`); use it if Python is available.
+
 ---
 
 ## Step 2: Write First Draft
@@ -92,8 +114,10 @@ Use today's date. Create the `reports/` directory if it does not exist.
 ---
 ## Curated Role List
 
+[Every role line carries: link to the posting on the employer's own board, date read, posted pay or "Pay not posted", and home-state eligibility (yes / no / unknown).]
+
 ### Tier 1: [Priority filter] + Confirmed Active + $[floor]+
-[Only roles with confirmed active openings go here. Mark any with unconfirmed remote eligibility as "Conditional — verify before applying."]
+[Only roles with confirmed active openings go here. Mark any with unknown home-state eligibility as "Conditional — verify before applying."]
 
 ### Tier 2: Strong Comp + Good Fit
 [Confirmed active roles at strong companies that do not meet the priority filter]
@@ -103,6 +127,10 @@ Use today's date. Create the `reports/` directory if it does not exist.
 
 ### Excluded from Active List (Criteria Mismatch)
 [Any role researched but excluded, with one-line reason]
+
+---
+## Not Covered
+[Boards that refused or did not answer (name each, e.g. Workday tenants), careers pages that would not load, and employers whose hiring system was not identified. Say how many boards were tried and how many answered.]
 
 ---
 ## Company Vitals (Tier 1)
@@ -141,7 +169,10 @@ Use today's date. Create the `reports/` directory if it does not exist.
 ```
 
 **Quality gates before writing:**
-- Every Tier 1 entry must have a confirmed active opening (not "Watch for:")
+- Every Tier 1 entry must have a confirmed active opening (not "Watch for:"), read on the employer's own hiring board on the day of the sweep
+- Every role in an active tier shows posted pay or "Pay not posted" — never a benchmark in place of the posting's own figure
+- No role whose home-state eligibility is `no` appears in an active tier; `unknown` is marked Conditional
+- The Not Covered section is present, even when it only says every board answered
 - Every "women-led" or priority filter claim must have the leader's name and role verified
 - No role may appear in an active tier AND be excluded by a hard filter (e.g., not Remote US)
 - Any claim about a named industry initiative must be verifiable — do not include unverifiable branded names
@@ -152,7 +183,7 @@ Use today's date. Create the `reports/` directory if it does not exist.
 
 After the first draft is written, run an automated recruiter review by spawning a sub-agent with this prompt (adapt as needed):
 
-> "You are a senior technical recruiter with 10+ years placing [target role type] talent at [target industries]. Read the job market report at `<vault>/reports/job-market-YYYY-MM-DD.md`. Review it for: (1) Tier contamination — Tier 1 entries that are unconfirmed or ineligible, (2) factual errors in company descriptions or leader verification, (3) roles that fail hard filters but slipped through, (4) missing intelligence a recruiter would always check (Glassdoor ratings, funding stage, time-to-offer, named contacts), (5) missing companies worth adding. Write your review to `<vault>/reports/recruiter-review-YYYY-MM-DD.md` using this structure: Overall Assessment, What Works, Issues to Fix (numbered), Missing Intelligence, Recommended Additions, Line-Level Edits."
+> "You are a senior technical recruiter with 10+ years placing [target role type] talent at [target industries]. Read the job market report at `<vault>/reports/job-market-YYYY-MM-DD.md`. Review it for: (1) Tier contamination — Tier 1 entries that are unconfirmed or ineligible, (2) factual errors in company descriptions or leader verification, (3) roles that fail hard filters but slipped through, (4) roles with no employer-board link, no pay line, or no home-state eligibility answer, (5) missing intelligence a recruiter would always check (Glassdoor ratings, funding stage, time-to-offer, named contacts), (6) missing companies worth adding. Write your review to `<vault>/reports/recruiter-review-YYYY-MM-DD.md` using this structure: Overall Assessment, What Works, Issues to Fix (numbered), Missing Intelligence, Recommended Additions, Line-Level Edits."
 
 Wait for the review agent to complete.
 
