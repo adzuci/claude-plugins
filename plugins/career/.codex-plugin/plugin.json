@@ -1,0 +1,15 @@
+{
+  "name": "career",
+  "version": "0.2.0",
+  "description": "Job search tools: a market intelligence sweep and a scout that finds best-fit roles with a referral path for each.",
+  "repository": "https://github.com/adzuci/claude-plugins",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Career",
+    "shortDescription": "Market sweep and job scout with referral paths",
+    "developerName": "Adzuci",
+    "category": "Productivity",
+    "brandColor": "#1F5F4A"
+  }
+}

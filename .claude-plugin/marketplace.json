@@ -36,7 +36,7 @@
     {
       "name": "career",
       "source": "./plugins/career",
-      "description": "Job market intelligence sweep for senior technical candidates. Produces a tier-ranked report in your vault, runs an automated recruiter review, and offers weekly scheduling.",
+      "description": "Job market intelligence sweep for senior technical candidates, plus a scout that finds best-fit roles with a referral path for each and writes one private page.",
       "category": "productivity",
       "tags": [
         "claude-code",

@@ -1,0 +1,8 @@
+Notes:
+"When exporting your connection data, you may notice that some of the email addresses are missing. This file is a made-up example."
+
+First Name,Last Name,URL,Email Address,Company,Position,Connected On
+Priya,Raman,https://www.linkedin.com/in/example-priya,,Northwind Robotics,Engineering Manager,14 Jun 2021
+Marcus,Bell,https://www.linkedin.com/in/example-marcus,marcus@example.com,"Harbor Pay, Inc.",Staff Engineer,02 Feb 2019
+Elena,Sato,https://www.linkedin.com/in/example-elena,,,,30 Sep 2023
+Tomas,Okafor,https://www.linkedin.com/in/example-tomas,,Globex Freight,Recruiter,11 Jan 2024
