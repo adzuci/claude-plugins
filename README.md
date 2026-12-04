@@ -90,6 +90,10 @@ The agent is read-only against email and calendar, never sends or deletes anythi
 
 See `plugins/tools/README.md`.
 
+## What the `radar` Plugin Does
+
+`/radar:tls` lists which endpoints accept which TLS versions, checks certificates and post-quantum key exchange, and drafts a fix for one finding. It is read-only. See `plugins/radar/README.md`.
+
 ## What the `local-ai` Plugin Does
 
 | Skill | Purpose |
@@ -126,7 +130,7 @@ Then invoke the setup skill:
 /memory:memory-setup
 ```
 
-The other plugins install the same way (`claude plugin install productivity@adzuci-plugins`, `claude plugin install learning@adzuci-plugins`, `claude plugin install career@adzuci-plugins`, `claude plugin install local-ai@adzuci-plugins`, `claude plugin install house@adzuci-plugins`, `claude plugin install tools@adzuci-plugins`).
+The other plugins install the same way (`claude plugin install productivity@adzuci-plugins`, `claude plugin install learning@adzuci-plugins`, `claude plugin install career@adzuci-plugins`, `claude plugin install local-ai@adzuci-plugins`, `claude plugin install house@adzuci-plugins`, `claude plugin install tools@adzuci-plugins`, `claude plugin install radar@adzuci-plugins`).
 
 ## Safety Model
 
@@ -213,6 +217,12 @@ plugins/
     README.md
     skills/
       tailscale-setup/     # SKILL.md, scripts/, agents/, tests/
+  radar/
+    .claude-plugin/plugin.json
+    .codex-plugin/plugin.json
+    README.md
+    skills/
+      tls/                 # SKILL.md, scripts/, agents/, tests/
 ```
 
 ## Development

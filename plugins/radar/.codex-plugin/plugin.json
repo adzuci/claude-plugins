@@ -1,0 +1,15 @@
+{
+  "name": "radar",
+  "version": "0.1.0",
+  "description": "Read-only checks of a technical landscape, starting with a TLS inventory: which endpoints accept which TLS versions, with draft fixes where the setting is known.",
+  "repository": "https://github.com/adzuci/claude-plugins",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Radar",
+    "shortDescription": "Read-only TLS inventory with drafted fixes",
+    "developerName": "Adzuci",
+    "category": "Productivity",
+    "brandColor": "#1D4ED8"
+  }
+}

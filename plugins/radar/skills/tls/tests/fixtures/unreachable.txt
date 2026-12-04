@@ -1,0 +1,8 @@
+# case: unreachable
+# expected: unknown
+# host: example.com
+# now: 2026-12-04T01:46:09Z
+=== default client=openssl rc=1
+00530FEE01000000:error:8000003D:system library:BIO_connect:Connection refused:crypto/bio/bio_sock2.c:183:calling connect()
+00530FEE01000000:error:10000067:BIO routines:BIO_connect:connect error:crypto/bio/bio_sock2.c:185:
+connect:errno=61
