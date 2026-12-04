@@ -1,0 +1,4 @@
+interface:
+  display_name: "TLS Inventory"
+  short_description: "Find endpoints that still accept old TLS versions"
+  default_prompt: "Use $tls to check which TLS versions example.com accepts."

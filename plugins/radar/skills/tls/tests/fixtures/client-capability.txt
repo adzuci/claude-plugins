@@ -1,0 +1,22 @@
+# case: client capability for TLS 1.0
+# recorded stderr and ClientHello bytes; the last section is written by hand
+=== openssl-unable hello=15030300020246
+Connecting to 192.0.2.10
+00530FEE01000000:error:0A0000BF:SSL routines:tls_setup_handshake:no protocols available:ssl/statem/statem_lib.c:156:
+=== openssl-able hello=1603010065010000610301
+Connecting to 192.0.2.10
+write:errno=54
+=== curl-able hello=16030100810100007d0301
+* Added 192.0.2.10:443:192.0.2.10 to DNS cache
+* Hostname 192.0.2.10 was found in DNS cache
+*   Trying 192.0.2.10:443...
+* Connected to 192.0.2.10 (192.0.2.10) :443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [129 bytes data]
+* Recv failure: Connection reset by peer
+* LibreSSL/3.3.6: error:02FFF036:system library:func(4095):Connection reset by peer
+* Closing connection
+curl: (35) Recv failure: Connection reset by peer
+=== curl-unable hello=
+curl: option --tlsv1.0: is unknown

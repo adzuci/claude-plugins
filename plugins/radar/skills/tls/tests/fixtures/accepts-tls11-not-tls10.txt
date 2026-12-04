@@ -1,0 +1,317 @@
+# case: accepts-tls11-not-tls10
+# expected: red
+# host: example.com
+# now: 2026-12-04T01:46:09Z
+# recorded from local test servers; names and addresses are reserved documentation values
+=== default client=openssl rc=0
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=example.com
+   i:CN=example.com
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  4 01:46:09 2026 GMT; NotAfter: Dec  4 01:46:09 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBdzCCAR6gAwIBAgIUbyr7Utiob+BY6BlnG55G4hA1STcwCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjYxMjA0MDE0NjA5WhcNMjcxMjA0
+MDE0NjA5WjAWMRQwEgYDVQQDDAtleGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABI8G9RQNGS20c7gQakm/sJ3ZgdesSIxbQcP0sIrrWYUJgk0ERFQ0
+vNR3074vIAv3b28Uw6boIC1UyMz0jXFUK42jSjBIMB0GA1UdDgQWBBQXNyLA9aAn
+xIYFIuCF7wB2t946azAPBgNVHRMBAf8EBTADAQH/MBYGA1UdEQQPMA2CC2V4YW1w
+bGUuY29tMAoGCCqGSM49BAMCA0cAMEQCIFL5RsUEVjGjU/55ZCYbfkpOVZ+3EdsS
+AlYK50QDIVt2AiBL3qt97pra50APWI7+4Y+7qKQHY0JiLToO/ZiMwqaBAQ==
+-----END CERTIFICATE-----
+subject=CN=example.com
+issuer=CN=example.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 1838 bytes and written 1654 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+ECH: NOT CONFIGURED: -103
+---
+
+Connecting to 192.0.2.10
+depth=0 CN=example.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=example.com
+verify return:1
+DONE
+=== v1.0 client=openssl rc=1
+CONNECTED(00000003)
+---
+no peer certificate available
+---
+No client certificate CA names sent
+---
+SSL handshake has read 7 bytes and written 126 bytes
+Verification: OK
+---
+New, (NONE), Cipher is (NONE)
+Protocol: TLSv1
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1
+    Cipher    : 0000
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1796348769
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+---
+ECH: NOT CONFIGURED: -103
+---
+
+Connecting to 192.0.2.10
+00530FEE01000000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:ssl/record/rec_layer_s3.c:910:SSL alert number 70
+=== v1.1 client=openssl rc=0
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=example.com
+   i:CN=example.com
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  4 01:46:09 2026 GMT; NotAfter: Dec  4 01:46:09 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBdzCCAR6gAwIBAgIUbyr7Utiob+BY6BlnG55G4hA1STcwCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjYxMjA0MDE0NjA5WhcNMjcxMjA0
+MDE0NjA5WjAWMRQwEgYDVQQDDAtleGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABI8G9RQNGS20c7gQakm/sJ3ZgdesSIxbQcP0sIrrWYUJgk0ERFQ0
+vNR3074vIAv3b28Uw6boIC1UyMz0jXFUK42jSjBIMB0GA1UdDgQWBBQXNyLA9aAn
+xIYFIuCF7wB2t946azAPBgNVHRMBAf8EBTADAQH/MBYGA1UdEQQPMA2CC2V4YW1w
+bGUuY29tMAoGCCqGSM49BAMCA0cAMEQCIFL5RsUEVjGjU/55ZCYbfkpOVZ+3EdsS
+AlYK50QDIVt2AiBL3qt97pra50APWI7+4Y+7qKQHY0JiLToO/ZiMwqaBAQ==
+-----END CERTIFICATE-----
+subject=CN=example.com
+issuer=CN=example.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA1
+Peer signature type: ecdsa_sha1
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 863 bytes and written 250 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.0, Cipher is ECDHE-ECDSA-AES256-SHA
+Protocol: TLSv1.1
+Server public key is 256 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.1
+    Cipher    : ECDHE-ECDSA-AES256-SHA
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+
+    Start Time: 1796348769
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: yes
+---
+ECH: NOT CONFIGURED: -103
+---
+
+Connecting to 192.0.2.10
+depth=0 CN=example.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=example.com
+verify return:1
+DONE
+=== v1.2 client=openssl rc=0
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=example.com
+   i:CN=example.com
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  4 01:46:09 2026 GMT; NotAfter: Dec  4 01:46:09 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBdzCCAR6gAwIBAgIUbyr7Utiob+BY6BlnG55G4hA1STcwCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjYxMjA0MDE0NjA5WhcNMjcxMjA0
+MDE0NjA5WjAWMRQwEgYDVQQDDAtleGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABI8G9RQNGS20c7gQakm/sJ3ZgdesSIxbQcP0sIrrWYUJgk0ERFQ0
+vNR3074vIAv3b28Uw6boIC1UyMz0jXFUK42jSjBIMB0GA1UdDgQWBBQXNyLA9aAn
+xIYFIuCF7wB2t946azAPBgNVHRMBAf8EBTADAQH/MBYGA1UdEQQPMA2CC2V4YW1w
+bGUuY29tMAoGCCqGSM49BAMCA0cAMEQCIFL5RsUEVjGjU/55ZCYbfkpOVZ+3EdsS
+AlYK50QDIVt2AiBL3qt97pra50APWI7+4Y+7qKQHY0JiLToO/ZiMwqaBAQ==
+-----END CERTIFICATE-----
+subject=CN=example.com
+issuer=CN=example.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 834 bytes and written 306 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+Server public key is 256 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-AES256-GCM-SHA384
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+
+    Start Time: 1796348769
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: yes
+---
+ECH: NOT CONFIGURED: -103
+---
+
+Connecting to 192.0.2.10
+depth=0 CN=example.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=example.com
+verify return:1
+DONE
+=== v1.3 client=openssl rc=0
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=example.com
+   i:CN=example.com
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  4 01:46:09 2026 GMT; NotAfter: Dec  4 01:46:09 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBdzCCAR6gAwIBAgIUbyr7Utiob+BY6BlnG55G4hA1STcwCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjYxMjA0MDE0NjA5WhcNMjcxMjA0
+MDE0NjA5WjAWMRQwEgYDVQQDDAtleGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABI8G9RQNGS20c7gQakm/sJ3ZgdesSIxbQcP0sIrrWYUJgk0ERFQ0
+vNR3074vIAv3b28Uw6boIC1UyMz0jXFUK42jSjBIMB0GA1UdDgQWBBQXNyLA9aAn
+xIYFIuCF7wB2t946azAPBgNVHRMBAf8EBTADAQH/MBYGA1UdEQQPMA2CC2V4YW1w
+bGUuY29tMAoGCCqGSM49BAMCA0cAMEQCIFL5RsUEVjGjU/55ZCYbfkpOVZ+3EdsS
+AlYK50QDIVt2AiBL3qt97pra50APWI7+4Y+7qKQHY0JiLToO/ZiMwqaBAQ==
+-----END CERTIFICATE-----
+subject=CN=example.com
+issuer=CN=example.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 1838 bytes and written 1575 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+ECH: NOT CONFIGURED: -103
+---
+
+Connecting to 192.0.2.10
+depth=0 CN=example.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=example.com
+verify return:1
+DONE
+=== pq client=openssl rc=0
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=example.com
+   i:CN=example.com
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  4 01:46:09 2026 GMT; NotAfter: Dec  4 01:46:09 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBdzCCAR6gAwIBAgIUbyr7Utiob+BY6BlnG55G4hA1STcwCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjYxMjA0MDE0NjA5WhcNMjcxMjA0
+MDE0NjA5WjAWMRQwEgYDVQQDDAtleGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABI8G9RQNGS20c7gQakm/sJ3ZgdesSIxbQcP0sIrrWYUJgk0ERFQ0
+vNR3074vIAv3b28Uw6boIC1UyMz0jXFUK42jSjBIMB0GA1UdDgQWBBQXNyLA9aAn
+xIYFIuCF7wB2t946azAPBgNVHRMBAf8EBTADAQH/MBYGA1UdEQQPMA2CC2V4YW1w
+bGUuY29tMAoGCCqGSM49BAMCA0cAMEQCIFL5RsUEVjGjU/55ZCYbfkpOVZ+3EdsS
+AlYK50QDIVt2AiBL3qt97pra50APWI7+4Y+7qKQHY0JiLToO/ZiMwqaBAQ==
+-----END CERTIFICATE-----
+subject=CN=example.com
+issuer=CN=example.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 1838 bytes and written 1604 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+ECH: NOT CONFIGURED: -103
+---
+
+Connecting to 192.0.2.10
+depth=0 CN=example.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=example.com
+verify return:1
+DONE
+=== head443 client=curl rc=0
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=31536000
+Content-Length: 0
+Connection: close
