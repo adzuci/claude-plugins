@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threat Model"
+  short_description: "Find realistic attack paths and what to fix first"
+  default_prompt: "Use $threat-model to threat model this repo."

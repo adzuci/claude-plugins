@@ -1,6 +1,6 @@
 # Radar
 
-`radar` checks a technical landscape without changing it. It has one skill so far, a TLS inventory.
+`radar` checks the security of a system without changing it. It has three skills: a TLS inventory, an attack surface list and a threat model.
 
 ## Install
 
@@ -16,7 +16,7 @@ codex plugin marketplace add adzuci/claude-plugins
 codex plugin add radar@adzuci-plugins
 ```
 
-Then run `/radar:tls setup`. It lists the tools the skill needs and how to install any that are missing.
+Then run `/radar:tls setup`. It lists the tools the TLS skill needs and how to install any that are missing.
 
 ## Commands
 
@@ -28,8 +28,11 @@ Then run `/radar:tls setup`. It lists the tools the skill needs and how to insta
 | `/radar:tls report` | Show the latest inventory, worst findings first. |
 | `/radar:tls diff` | Show what changed since the previous inventory. |
 | `/radar:tls fix <finding-id>` | Draft the smallest change for one finding, with validation and rollback steps. |
+| `/radar:attack-surface <repo>` | List the entry points, who can reach each one and what authentication it has. |
+| `/radar:attack-surface <repo> --since main` | List only the exposure a branch adds, removes or changes. |
+| `/radar:threat-model <repo or design doc>` | Find realistic attack paths, check the existing controls and rank what to fix. |
 
-## What it does and does not do
+## What the TLS skill does and does not do
 
 - It never applies a fix, and cloud accounts are only listed.
 - It reads an AWS or Google Cloud account after you run `confirm` in your own terminal.
@@ -47,4 +50,4 @@ The AWS, Google Cloud, Cloudflare, Orca and subfinder code has been tested only 
 python3 -m pytest plugins/radar -q
 ```
 
-The tests use recorded output and servers on 127.0.0.1.
+The tests cover the TLS skill. They use recorded output and servers on 127.0.0.1.
