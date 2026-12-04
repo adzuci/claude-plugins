@@ -1,0 +1,65 @@
+{
+  "note": "Public CDN markers used to split endpoints into cdn_proxied and direct. Edit here, not in code. platform_suffixes lists platform-provided hostnames where a certificate name mismatch is expected; it ships empty. registry_suffixes cannot be claimed as themselves. provider_suffixes are shared by many tenants: neither the suffix nor any zone under it can be claimed, though a single hostname there may be typed.",
+  "cdn_cname_suffixes": {
+    "cloudfront.net": "cloudfront",
+    "cdn.cloudflare.net": "cloudflare",
+    "fastly.net": "fastly",
+    "edgekey.net": "akamai",
+    "edgesuite.net": "akamai",
+    "akamaiedge.net": "akamai",
+    "azureedge.net": "azure-cdn",
+    "azurefd.net": "azure-front-door"
+  },
+  "cdn_server_headers": {
+    "cloudflare": "cloudflare",
+    "cloudfront": "cloudfront",
+    "akamaighost": "akamai",
+    "ecacc": "edgecast"
+  },
+  "cdn_response_headers": {
+    "cf-ray": "cloudflare",
+    "x-amz-cf-id": "cloudfront",
+    "x-served-by": "fastly"
+  },
+  "platform_suffixes": [],
+  "registry_suffixes": [
+    "co.uk",
+    "org.uk",
+    "ac.uk",
+    "gov.uk",
+    "com.au",
+    "co.nz",
+    "co.jp",
+    "co.in",
+    "co.za",
+    "com.br"
+  ],
+  "provider_suffixes": [
+    "github.io",
+    "gitlab.io",
+    "cloudfront.net",
+    "amazonaws.com",
+    "azurewebsites.net",
+    "azureedge.net",
+    "azurefd.net",
+    "cloudapp.net",
+    "windows.net",
+    "herokuapp.com",
+    "pages.dev",
+    "workers.dev",
+    "netlify.app",
+    "vercel.app",
+    "appspot.com",
+    "web.app",
+    "firebaseapp.com",
+    "fastly.net",
+    "edgekey.net",
+    "edgesuite.net",
+    "akamaiedge.net",
+    "cdn.cloudflare.net",
+    "googleusercontent.com",
+    "run.app",
+    "onrender.com",
+    "fly.dev"
+  ]
+}
