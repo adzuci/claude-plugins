@@ -114,6 +114,19 @@
         "vpn",
         "pair"
       ]
+    },
+    {
+      "name": "radar",
+      "source": "./plugins/radar",
+      "description": "Read-only checks of a technical landscape, starting with a TLS inventory and drafted fixes.",
+      "category": "productivity",
+      "tags": [
+        "claude-code",
+        "codex",
+        "tls",
+        "security",
+        "certificates"
+      ]
     }
   ]
 }
