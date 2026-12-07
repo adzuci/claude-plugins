@@ -1,7 +1,7 @@
 {
   "name": "radar",
-  "version": "0.1.0",
-  "description": "Read-only checks of a technical landscape, starting with a TLS inventory: which endpoints accept which TLS versions, with draft fixes where the setting is known.",
+  "version": "0.2.0",
+  "description": "Read-only security checks: a TLS inventory, an attack surface list and a threat model, with draft TLS fixes where the setting is known.",
   "author": {
     "name": "adzuci"
   }
