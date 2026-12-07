@@ -92,7 +92,7 @@ See `plugins/tools/README.md`.
 
 ## What the `radar` Plugin Does
 
-`/radar:tls` lists which endpoints accept which TLS versions, checks certificates and post-quantum key exchange, and drafts a fix for one finding. It is read-only. See `plugins/radar/README.md`.
+`/radar:tls` lists which endpoints accept which TLS versions, checks certificates and post-quantum key exchange, and drafts a fix for one finding. `/radar:attack-surface` lists the ways into a system, and `/radar:threat-model` ranks what could go wrong. All three are read-only. See `plugins/radar/README.md`.
 
 ## What the `local-ai` Plugin Does
 
@@ -223,6 +223,8 @@ plugins/
     README.md
     skills/
       tls/                 # SKILL.md, scripts/, agents/, tests/
+      attack-surface/      # SKILL.md, agents/
+      threat-model/        # SKILL.md, agents/
 ```
 
 ## Development
