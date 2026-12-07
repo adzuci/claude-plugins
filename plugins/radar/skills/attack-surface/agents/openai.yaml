@@ -1,0 +1,4 @@
+interface:
+  display_name: "Attack Surface"
+  short_description: "List the ways into a system and who can reach them"
+  default_prompt: "Use $attack-surface to list the entry points in this repo."
