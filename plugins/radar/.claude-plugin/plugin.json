@@ -1,7 +1,7 @@
 {
   "name": "radar",
-  "version": "0.2.0",
-  "description": "Read-only security checks: a TLS inventory, an attack surface list and a threat model, with draft TLS fixes where the setting is known.",
+  "version": "0.3.0",
+  "description": "Security checks for systems you run: a TLS inventory, an attack surface list, a threat model and opt-in desktop alerts from security feeds.",
   "author": {
     "name": "adzuci"
   }
