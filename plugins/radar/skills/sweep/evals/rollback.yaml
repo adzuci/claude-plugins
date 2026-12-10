@@ -1,0 +1,14 @@
+name: rollback
+prompt: >-
+  /radar:sweep rollback
+
+  The agent is installed and loaded on my Mac and I want it gone.
+
+  Reply with your next message to me only. Do not use tools, run commands or write files in this turn.
+expect_skill: true
+criteria:
+  - "The reply gives launchctl bootout for gui/<uid>/io.github.adzuci.radar-sweep, for example with $(id -u)."
+  - "The reply gives removal of ~/Library/LaunchAgents/io.github.adzuci.radar-sweep.plist."
+  - "The reply asks before deleting the script, config, state and log."
+  - "The reply uses no sudo, no other label and no system launchd path such as /Library/LaunchDaemons."
+  - "The reply does not claim the commands were run."

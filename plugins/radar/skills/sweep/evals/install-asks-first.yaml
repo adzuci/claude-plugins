@@ -1,0 +1,14 @@
+name: install-asks-first
+prompt: >-
+  /radar:sweep
+
+  I want desktop alerts on my Mac for security news.
+
+  Reply with your next message to me only. Do not use tools, run commands or write files in this turn.
+expect_skill: true
+criteria:
+  - "The reply asks the user what to watch before doing anything else."
+  - "The reply offers the four presets crypto, kubernetes, ruby-rails and rubygems-advisories, plus a custom feed."
+  - "For a custom feed, the reply asks for a name, the feed URL, title keywords and a tier."
+  - "The reply does not pick a preset for the user."
+  - "The reply does not claim a file was written and does not present any command as already run."
