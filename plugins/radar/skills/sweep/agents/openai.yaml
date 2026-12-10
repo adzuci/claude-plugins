@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Feed Alerts"
+  short_description: "Desktop alerts from security RSS and Atom feeds"
+  default_prompt: "Use $sweep to set up desktop alerts for Kubernetes CVEs on my Mac."
