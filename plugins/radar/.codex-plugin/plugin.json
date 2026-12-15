@@ -1,13 +1,13 @@
 {
   "name": "radar",
-  "version": "0.2.0",
-  "description": "Read-only security checks: a TLS inventory, an attack surface list and a threat model, with draft TLS fixes where the setting is known.",
+  "version": "0.3.0",
+  "description": "Read-only security and resilience checks: a TLS inventory, an attack surface list, a threat model and a BCP/DR assessment that maps GCP backups to DR tiers, with draft TLS fixes where the setting is known.",
   "repository": "https://github.com/adzuci/claude-plugins",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "Radar",
-    "shortDescription": "TLS inventory, attack surface and threat model",
+    "shortDescription": "TLS inventory, attack surface, threat model, BCP/DR",
     "developerName": "Adzuci",
     "category": "Productivity",
     "brandColor": "#1D4ED8"

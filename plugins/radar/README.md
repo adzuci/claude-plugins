@@ -1,6 +1,6 @@
 # Radar
 
-`radar` checks the security of a system without changing it. It has three skills: a TLS inventory, an attack surface list and a threat model.
+`radar` checks the security of a system without changing it. It has four skills: a TLS inventory, an attack surface list, a threat model and a BCP/DR assessment.
 
 ## Install
 
@@ -31,6 +31,7 @@ Then run `/radar:tls setup`. It lists the tools the TLS skill needs and how to i
 | `/radar:attack-surface <repo>` | List the entry points, who can reach each one and what authentication it has. |
 | `/radar:attack-surface <repo> --since main` | List only the exposure a branch adds, removes or changes. |
 | `/radar:threat-model <repo or design doc>` | Find realistic attack paths, check the existing controls and rank what to fix. |
+| `/radar:bcpdr <gcp projects or DR docs>` | Score the BCP/DR program, map GCP backups and replication to DR tiers (RTO/RPO), and rank the risks. |
 
 ## What the TLS skill does and does not do
 
@@ -44,10 +45,17 @@ Get the owner's permission before you scan hosts that are not yours.
 
 The AWS, Google Cloud, Cloudflare, Orca and subfinder code has been tested only against fakes. Check its first results by hand.
 
+## What the BCP/DR skill does and does not do
+
+- It only reads Google Cloud: `scripts/gcp_inventory.sh` runs `gcloud`/`bq` list and describe commands, never restores or changes.
+- It needs viewer roles (for example `roles/viewer`, `roles/backupdr.viewer`). Collectors for disabled APIs are skipped and logged.
+- `scripts/analyze.py` flags configuration gaps; process, restore testing and dependencies are checked by hand from `references/risk-checks.md`.
+- The collector has been tested only against fakes. Check its first results by hand.
+
 ## Development
 
 ```bash
 python3 -m pytest plugins/radar -q
 ```
 
-The tests cover the TLS skill. They use recorded output and servers on 127.0.0.1.
+The tests cover the TLS skill and the BCP/DR analyzer. They use recorded output and servers on 127.0.0.1.
