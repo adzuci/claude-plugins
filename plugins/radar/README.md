@@ -49,7 +49,7 @@ The AWS, Google Cloud, Cloudflare, Orca and subfinder code has been tested only 
 
 - It only reads Google Cloud: `scripts/gcp_inventory.sh` runs `gcloud`/`bq` list and describe commands, never restores or changes.
 - It needs viewer roles (for example `roles/viewer`, `roles/backupdr.viewer`). Collectors for disabled APIs are skipped and logged.
-- `scripts/analyze.py` flags configuration gaps; process, restore testing and dependencies are checked by hand from `references/risk-checks.md`.
+- With Glean connected it also builds a data store register (owner, backup mechanism, retention, restore docs) from Glean and GitHub, and suggests who to ask about unclear rows; it never messages anyone. `scripts/analyze.py` flags configuration gaps; process, restore testing and dependencies are checked by hand from `references/risk-checks.md`.
 - The collector has been tested only against fakes. Check its first results by hand.
 
 ## Development
