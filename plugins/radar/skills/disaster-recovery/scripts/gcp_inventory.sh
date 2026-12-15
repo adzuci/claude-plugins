@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Read-only GCP inventory of backup / DR posture. Never mutates resources.
 set -uo pipefail
-PROJECTS=""; OUT="./bcpdr-out"
+PROJECTS=""; OUT="./dr-out"
 while getopts "p:o:" o; do case $o in p) PROJECTS="$OPTARG";; o) OUT="$OPTARG";; *) echo "usage: $0 [-p 'proj1 proj2'] [-o outdir]"; exit 1;; esac; done
 command -v gcloud >/dev/null || { echo "gcloud required"; exit 1; }
 mkdir -p "$OUT"; LOG="$OUT/errors.log"; : > "$LOG"

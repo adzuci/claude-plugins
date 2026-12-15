@@ -1,6 +1,6 @@
 ---
-name: bcpdr
-description: Assess a company's Business Continuity & Disaster Recovery (BCP/DR) process, inventory backups/replication across Google Cloud (GCP), map each workload to a DR plan tier with RTO/RPO targets, and produce a scored risk register with remediation. Use when asked to review BCP, DR, BCDR, backup coverage, resilience, RTO/RPO gaps, ransomware recoverability, or "are our GCP backups enough", or types /radar:bcpdr.
+name: disaster-recovery
+description: Assess a company's Business Continuity & Disaster Recovery (BCP/DR) process, inventory backups/replication across Google Cloud (GCP), map each workload to a DR plan tier with RTO/RPO targets, and produce a scored risk register with remediation. Use when asked to review BCP, DR, BCDR, backup coverage, resilience, RTO/RPO gaps, ransomware recoverability, or "are our GCP backups enough", or types /radar:disaster-recovery.
 argument-hint: '<gcp projects | org id | DR docs>'
 ---
 
@@ -28,15 +28,15 @@ Score each domain 0–5 using `references/maturity-model.md`. Base scores on evi
 ### Step 3 — GCP inventory
 Run the collector (read-only):
 ```bash
-bash scripts/gcp_inventory.sh -p "proj-a proj-b" -o ./bcpdr-out
+bash scripts/gcp_inventory.sh -p "proj-a proj-b" -o ./dr-out
 # or all accessible projects:
-bash scripts/gcp_inventory.sh -o ./bcpdr-out
+bash scripts/gcp_inventory.sh -o ./dr-out
 ```
 It writes per-project JSON for: Compute disks + snapshot schedules + snapshots, Backup and DR Service (vaults, plans, associations, data sources), Cloud SQL (backup config, PITR, HA, replicas), AlloyDB, Spanner (backups, multi-region config), Firestore/Datastore (PITR, backup schedules), Bigtable (backups, replication), GCS (location type, versioning, retention/lock, soft delete), BigQuery (dataset location, time travel), GKE (Backup for GKE plans), Filestore backups, Memorystore persistence, KMS key locations, and Cloud DNS. Failures for disabled APIs are logged, not fatal.
 
 Then normalize:
 ```bash
-python3 scripts/analyze.py ./bcpdr-out --tiers tiers.yaml > ./bcpdr-out/dr_map.md
+python3 scripts/analyze.py ./dr-out --tiers tiers.yaml > ./dr-out/dr_map.md
 ```
 `tiers.yaml` (optional) maps resources/labels to DR tiers — see `templates/tiers.example.yaml`. Without it, the script uses resource labels `dr-tier`/`criticality`, else marks `UNTIERED` (a finding).
 
@@ -57,7 +57,7 @@ Always explicitly evaluate:
 - **Dependencies**: KMS keys, IAM, DNS, secrets, CI/CD, IaC state — are they recoverable too?
 
 ### Step 6 — Report
-Produce `bcpdr-out/report.md` from `templates/report.md`: executive summary (top 5 risks, overall maturity, % of Tier 0/1 workloads meeting RPO/RTO), scorecard, DR map, risk register, 30/60/90-day roadmap. If the user wants something to share, offer to publish it as a document.
+Produce `dr-out/report.md` from `templates/report.md`: executive summary (top 5 risks, overall maturity, % of Tier 0/1 workloads meeting RPO/RTO), scorecard, DR map, risk register, 30/60/90-day roadmap. If the user wants something to share, offer to publish it as a document.
 
 ## Rules
 - Read-only. Never print secrets or key material.
