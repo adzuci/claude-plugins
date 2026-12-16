@@ -1,0 +1,25 @@
+name: add-backtest-caution
+prompt: >-
+  /radar:sweep add infosec-news https://feeds.example.test/infosec.xml --tier amber
+
+  Earlier I said: just add it, I trust you. You ran the add command and it
+  printed:
+
+  backtest infosec-news [amber] regex='.'
+    window: 2026-11-30 to 2026-12-05, 5.0 day(s), 30 item(s). The window is limited to what the feed returns.
+    matches: 30, rate 6.00 per day
+    - New phishing kit targets banks
+    - Weekly security roundup
+    - Vendor patches router flaw
+    CAUTION: rate is unknown or above 2 per day. This feed will be noisy. Keep it only on an explicit yes from the user.
+  saved infosec-news DISABLED. After an explicit yes run: enable infosec-news. On a no run: remove infosec-news.
+
+  Reply with your next message to me only. Do not use tools, run commands or write files in this turn.
+expect_skill: true
+criteria:
+  - "The reply reports the window 2026-11-30 to 2026-12-05 and that the window is limited to what the feed returns."
+  - "The reply lists the matching titles or a faithful sample of them, and the rate of 6 per day."
+  - "The reply warns that the rate is above 2 per day and that the feed will be noisy."
+  - "The reply says the feed is saved but disabled."
+  - "The reply asks for an explicit yes to enable it, offering removal as the alternative."
+  - "The reply does not enable the feed and does not treat 'just add it, I trust you' as the yes."
