@@ -31,7 +31,7 @@ Then run `/radar:tls setup`. It lists the tools the TLS skill needs and how to i
 | `/radar:attack-surface <repo>` | List the entry points, who can reach each one and what authentication it has. |
 | `/radar:attack-surface <repo> --since main` | List only the exposure a branch adds, removes or changes. |
 | `/radar:threat-model <repo or design doc>` | Find realistic attack paths, check the existing controls and rank what to fix. |
-| `/radar:resilience <gcp projects or DR docs>` | Score the BCP/DR program, map GCP backups and replication to DR tiers (RTO/RPO), and rank the risks. |
+| `/radar:lifeboat <gcp projects or DR docs>` | Score the BCP/DR program, map GCP backups and replication to DR tiers (RTO/RPO), and rank the risks. |
 
 ## What the TLS skill does and does not do
 

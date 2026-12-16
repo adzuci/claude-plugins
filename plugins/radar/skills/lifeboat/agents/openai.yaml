@@ -1,4 +1,4 @@
 interface:
   display_name: "BCP/DR Assessment"
   short_description: "Score the BCP/DR program, map GCP backups to DR tiers, rank the risks"
-  default_prompt: "Use $resilience to assess our BCP/DR process and GCP backups."
+  default_prompt: "Use $lifeboat to assess our BCP/DR process and GCP backups."

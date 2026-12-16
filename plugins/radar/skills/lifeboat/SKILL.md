@@ -1,6 +1,6 @@
 ---
-name: resilience
-description: Assess a company's Business Continuity & Disaster Recovery (BCP/DR) process, inventory backups/replication across Google Cloud (GCP), map each workload to a DR plan tier with RTO/RPO targets, and produce a scored risk register with remediation. Use when asked to review BCP, DR, BCDR, backup coverage, resilience, RTO/RPO gaps, ransomware recoverability, or "are our GCP backups enough", or types /radar:resilience.
+name: lifeboat
+description: Assess a company's Business Continuity & Disaster Recovery (BCP/DR) process, inventory backups/replication across Google Cloud (GCP), map each workload to a DR plan tier with RTO/RPO targets, and produce a scored risk register with remediation. Use when asked to review BCP, DR, BCDR, backup coverage, resilience, RTO/RPO gaps, ransomware recoverability, or "are our GCP backups enough", or types /radar:lifeboat.
 argument-hint: '<gcp projects | org id | DR docs>'
 ---
 
