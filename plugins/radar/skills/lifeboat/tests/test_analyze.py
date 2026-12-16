@@ -34,3 +34,22 @@ def test_vault_with_enforced_retention_is_clean(tmp_path):
     res = run(tmp_path, {"backupdr_vaults": [{"name": "projects/demo/locations/us-east1/backupVaults/v",
                                              "backupMinimumEnforcedRetentionDuration": "2592000s"}]})
     assert not any(f["check"] == "BACKUP_NOT_IMMUTABLE" for f in res["findings"])
+
+def test_aws_rds_and_s3(tmp_path):
+    acct = tmp_path / "aws-123"; acct.mkdir()
+    (acct / "rds_instances_us-east-1.json").write_text(json.dumps({"DBInstances": [{"DBInstanceIdentifier": "orders",
+        "BackupRetentionPeriod": 0, "MultiAZ": False, "TagList": [{"Key": "dr-tier", "Value": "1"}]}]}))
+    (acct / "s3_buckets.json").write_text(json.dumps({"Buckets": [{"Name": "db-backups"}]}))
+    out = subprocess.run([sys.executable, str(SCRIPT), str(tmp_path), "--json"], capture_output=True, text=True, check=True)
+    c = checks(json.loads(out.stdout))
+    assert ("NO_BACKUP", "aws-123/rds/orders") in c
+    assert ("RTO_GAP", "aws-123/rds/orders") in c
+    assert ("BACKUP_NOT_IMMUTABLE", "s3://db-backups") in c
+
+def test_html_is_default_and_escaped(tmp_path):
+    proj = tmp_path / "demo"; proj.mkdir()
+    (proj / "gcs_buckets.json").write_text(json.dumps([{"name": "<x>-backup", "location_type": "region"}]))
+    html = subprocess.run([sys.executable, str(SCRIPT), str(tmp_path)], capture_output=True, text=True, check=True).stdout
+    assert html.startswith("<!DOCTYPE html>") and "&lt;x&gt;-backup" in html
+    md = subprocess.run([sys.executable, str(SCRIPT), str(tmp_path), "--markdown"], capture_output=True, text=True, check=True).stdout
+    assert md.startswith("# DR Backup Map")

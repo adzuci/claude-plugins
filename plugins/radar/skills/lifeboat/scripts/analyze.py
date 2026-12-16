@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Normalize gcp_inventory.sh output into a backup -> DR tier map and automated risk findings.
 
-usage: analyze.py OUTDIR [--tiers tiers.yaml] [--json]
-Emits Markdown (default) or JSON. Pure stdlib; YAML tiers need PyYAML or use a .json file.
+usage: analyze.py OUTDIR [--tiers tiers.yaml] [--markdown | --json]
+Emits HTML (default), Markdown (--markdown) or JSON (--json). Pure stdlib; YAML tiers need PyYAML or use a .json file.
 """
 import argparse, json, os, re, sys
 from pathlib import Path
@@ -172,21 +172,95 @@ def analyze_project(p, d, tiers, R):
     if not load(d, "kms_keyrings_global") and (d / "kms_keyrings_global.json").exists():
         pass  # informational only
 
+
+def lj(f):
+    try: return json.loads(f.read_text())
+    except Exception: return {}
+
+def analyze_aws(p, d, tiers, R):
+    tagd = lambda tags: {t.get("Key"): t.get("Value") for t in (tags or [])}
+    vault_regions = set()
+    for f in d.glob("backup_vaults_*.json"):
+        reg = f.stem[len("backup_vaults_"):]
+        for v in lj(f).get("BackupVaultList", []):
+            vault_regions.add(reg); locked = v.get("Locked")
+            R.add(project=p, type="AWS Backup Vault", name=v["BackupVaultName"], region=reg, tier="-",
+                  protection="vault lock" if locked else "no lock", backup_locations="-")
+            if not locked: R.risk("High", "BACKUP_NOT_IMMUTABLE", f"{p}/vault/{v['BackupVaultName']}", "AWS Backup vault without Vault Lock")
+    protected = set()
+    for f in d.glob("backup_protected_*.json"):
+        protected |= {r.get("ResourceArn") for r in lj(f).get("Results", [])}
+    for f in d.glob("rds_instances_*.json"):
+        reg = f.stem[len("rds_instances_"):]
+        for i in lj(f).get("DBInstances", []):
+            n = i["DBInstanceIdentifier"]; t = tier_for(n, tagd(i.get("TagList")), tiers)
+            ret = i.get("BackupRetentionPeriod", 0); mech = []
+            if ret: mech.append(f"automated backups + PITR ({ret}d)")
+            if i.get("MultiAZ"): mech.append("Multi-AZ")
+            if i.get("ReadReplicaDBInstanceIdentifiers"): mech.append("read replicas")
+            if i.get("DBInstanceArn") in protected: mech.append("AWS Backup")
+            R.add(project=p, type="RDS", name=n, region=reg, tier=t, protection=", ".join(mech) or "NONE", backup_locations=reg)
+            if not ret: R.risk("Critical" if t in ("0","1") else "High", "NO_BACKUP", f"{p}/rds/{n}", "Automated backups disabled")
+            if t in ("0","1") and not i.get("MultiAZ"): R.risk("High", "RTO_GAP", f"{p}/rds/{n}", "Tier 0/1 without Multi-AZ")
+            if not i.get("DeletionProtection"): R.risk("Medium", "NO_DELETION_PROTECTION", f"{p}/rds/{n}", "Deletion protection off")
+    for f in d.glob("dynamodb_pitr_*.json"):
+        n = f.stem.split("_", 3)[-1]; reg = f.stem.split("_")[2]
+        on = lj(f).get("ContinuousBackupsDescription", {}).get("PointInTimeRecoveryDescription", {}).get("PointInTimeRecoveryStatus") == "ENABLED"
+        R.add(project=p, type="DynamoDB", name=n, region=reg, tier=tier_for(n, {}, tiers), protection="PITR" if on else "NONE", backup_locations=reg)
+        if not on: R.risk("High", "NO_BACKUP", f"{p}/dynamodb/{n}", "PITR disabled")
+    for f in d.glob("ebs_volumes_*.json"):
+        reg = f.stem[len("ebs_volumes_"):]
+        snapped = {s.get("VolumeId") for s in lj(d / f"ebs_snapshots_{reg}.json").get("Snapshots", [])}
+        dlm = bool(lj(d / f"dlm_policies_{reg}.json").get("Policies"))
+        for v in lj(f).get("Volumes", []):
+            n = v["VolumeId"]; tg = tagd(v.get("Tags")); t = tier_for(tg.get("Name", n), tg, tiers)
+            mech = [m for m, ok in (("snapshots", n in snapped), ("DLM policy in region", dlm)) if ok]
+            R.add(project=p, type="EBS", name=tg.get("Name", n), region=reg, tier=t, protection=", ".join(mech) or "NONE", backup_locations=reg)
+            if n not in snapped: R.risk("High" if t in ("0","1","2") else "Medium", "NO_BACKUP", f"{p}/ebs/{n}", "No snapshots")
+    for b in lj(d / "s3_buckets.json").get("Buckets", []):
+        n = b["Name"]; mech = []
+        if lj(d / f"s3_versioning_{n}.json").get("Status") == "Enabled": mech.append("versioning")
+        lock = lj(d / f"s3_objectlock_{n}.json").get("ObjectLockConfiguration", {}).get("ObjectLockEnabled") == "Enabled"
+        if lock: mech.append("Object Lock")
+        if lj(d / f"s3_replication_{n}.json").get("ReplicationConfiguration"): mech.append("replication")
+        loc = lj(d / f"s3_location_{n}.json").get("LocationConstraint") or "us-east-1"
+        R.add(project=p, type="S3", name=n, region=loc, tier=tier_for(n, {}, tiers), protection=", ".join(mech) or "NONE", backup_locations=loc)
+        if "backup" in n.lower() and not lock: R.risk("High", "BACKUP_NOT_IMMUTABLE", f"s3://{n}", "Backup bucket without Object Lock")
+
+def render_html(R, counts):
+    import html
+    e = lambda x: html.escape(str(x))
+    sev_c = {"Critical": "#b91c1c", "High": "#c2410c", "Medium": "#a16207", "Low": "#4b5563"}
+    rows = "".join("<tr>" + "".join(f"<td>{e(r[k])}</td>" for k in ("project","type","name","region","tier","protection","backup_locations")) + "</tr>" for r in R.rows)
+    finds = "".join(f'<tr><td><b style="color:{sev_c[f["severity"]]}">{e(f["severity"])}</b></td><td>{e(f["check"])}</td><td>{e(f["resource"])}</td><td>{e(f["detail"])}</td></tr>' for f in R.findings)
+    tiles = "".join(f'<div class="tile"><span style="color:{sev_c[k]}">{v}</span>{k}</div>' for k, v in counts.items())
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lifeboat: DR backup map</title>
+<style>body{{font:14px/1.5 system-ui,sans-serif;max-width:1200px;margin:2rem auto;padding:0 1rem;color:#111}}
+table{{border-collapse:collapse;width:100%;margin:1rem 0}}th,td{{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}}
+th{{background:#f3f4f6;position:sticky;top:0}}.tiles{{display:flex;gap:1rem}}.tile{{border:1px solid #e5e7eb;border-radius:8px;padding:.75rem 1rem}}
+.tile span{{display:block;font-size:1.6rem;font-weight:600}}@media(prefers-color-scheme:dark){{body{{background:#111;color:#eee}}th{{background:#222}}th,td,.tile{{border-color:#333}}}}</style></head><body>
+<h1>Lifeboat: DR backup map</h1><div class="tiles">{tiles}</div>
+<h2>Automated findings</h2><table><tr><th>Severity</th><th>Check</th><th>Resource</th><th>Detail</th></tr>{finds}</table>
+<h2>Backup map</h2><table><tr><th>Account/project</th><th>Type</th><th>Resource</th><th>Region</th><th>Tier</th><th>Protection</th><th>Backup location</th></tr>{rows}</table>
+<p><em>Automated checks cover configuration only. Process, restore testing and dependency risks need the manual checks in references/risk-checks.md.</em></p></body></html>"""
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("outdir"); ap.add_argument("--tiers"); ap.add_argument("--json", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("outdir"); ap.add_argument("--tiers"); ap.add_argument("--json", action="store_true"); ap.add_argument("--markdown", action="store_true", help="Markdown instead of the default HTML")
     a = ap.parse_args(); root = Path(a.outdir); tiers = load_tiers(a.tiers); R = Rows()
     for d in sorted(x for x in root.iterdir() if x.is_dir()):
-        analyze_project(d.name, d, tiers, R)
+        (analyze_aws if d.name.startswith("aws-") else analyze_project)(d.name, d, tiers, R)
     for r in R.rows:
         if r["tier"] == "UNTIERED": R.risk("Medium", "UNTIERED", f"{r['project']}/{r['name']}", f"{r['type']} has no DR tier assigned")
     order = {"Critical":0,"High":1,"Medium":2,"Low":3}
     R.findings.sort(key=lambda f: order[f["severity"]])
     if a.json:
         print(json.dumps({"dr_map": R.rows, "findings": R.findings}, indent=2)); return
+    counts = {k: sum(f['severity']==k for f in R.findings) for k in order}
+    if not a.markdown:
+        print(render_html(R, counts)); return
     print("# DR Backup Map\n\n| Project | Type | Resource | Region | Tier | Protection | Backup location |\n|---|---|---|---|---|---|---|")
     for r in R.rows:
         print(f"| {r['project']} | {r['type']} | {r['name']} | {r['region']} | {r['tier']} | {r['protection']} | {r['backup_locations']} |")
-    counts = {k: sum(f['severity']==k for f in R.findings) for k in order}
     print(f"\n# Automated Findings\n\n{counts}\n\n| Severity | Check | Resource | Detail |\n|---|---|---|---|")
     for f in R.findings:
         print(f"| {f['severity']} | {f['check']} | {f['resource']} | {f['detail']} |")
