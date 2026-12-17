@@ -43,9 +43,7 @@ folder-as-vault selection in its UI.
 
 ## Git and privacy
 
-The default work setup uses a private repository in the `apolloio` GitHub
-organization. Personal or sensitive non-company notes should use the personal
-private-repository option instead. Never make this repository public without
+The default setup uses a private personal GitHub repository. Never make this repository public without
 reviewing every file and its git history.
 
 With a remote configured, setup enables two complementary 15-minute sync paths:

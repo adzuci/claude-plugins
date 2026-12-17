@@ -23,16 +23,16 @@ def test_scaffold_includes_root_readme(
     result = scaffold_vault.scaffold(
         name="platform",
         parent=str(tmp_path),
-        remote="https://github.com/apolloio/platform-vault.git",
+        remote="https://github.com/example/platform-vault.git",
     )
 
     vault = tmp_path / "platform-vault"
     readme = (vault / "README.md").read_text()
     assert result["ok"] is True
-    assert result["remote"] == "https://github.com/apolloio/platform-vault.git"
+    assert result["remote"] == "https://github.com/example/platform-vault.git"
     assert "Open folder as vault" in readme
     assert "15 minutes" in readme
-    assert "apolloio" in readme
+    assert "private" in readme
     assert (vault / "index.md").exists()
 
 

@@ -97,12 +97,11 @@ Ask the user the following in one message:
 1. **Vault name** — will become `<name>-vault` on disk (e.g., `work` → `work-vault`)
 1. **Parent directory** — where to create the vault (default: `~/code`)
 1. **Git remote** — choose one:
-   - **A) Private `apolloio/<name>-vault`** — recommended and the default for Apollo work vaults; requires permission to create private repositories in the `apolloio` organization
-   - **B) Personal private repository** — create `<github-user>/<name>-vault`; use this for personal notes that should not live in the Apollo organization
-   - **C) Existing repository URL** — paste an HTTPS or SSH remote URL
-   - **D) Local-only for now** — no remote; you can add one later with `git remote add origin <URL>`
+   - **A) Personal private repository** — create `<github-user>/<name>-vault`; recommended and the default
+   - **B) Existing repository URL** — paste an HTTPS or SSH remote URL
+   - **C) Local-only for now** — no remote; you can add one later with `git remote add origin <URL>`
 
-   All repositories created by this skill are private. Never create a public vault repository. Do not silently fall back from the Apollo organization to the user's personal account if organization creation fails. Default to HTTPS remotes; only use SSH if the user explicitly provides an SSH URL (`ssh://` or `git@`).
+   All repositories created by this skill are private. Never create a public vault repository. Default to HTTPS remotes; only use SSH if the user explicitly provides an SSH URL (`ssh://` or `git@`).
 1. **Scheduled sync** — for any remote choice, default to **Enable every 15 minutes**. Allow **Disable** or a custom interval. Local-only defaults to disabled.
 1. **Obsidian install** — if Obsidian was not found in Step 1, confirm whether to install it automatically (macOS: direct DMG download from GitHub; Linux/Windows: manual download path).
 
@@ -110,7 +109,7 @@ Echo the resolved plan as a short bullet list: vault path, exact private reposit
 
 ## Step 2.5: Install Prerequisites (If Missing)
 
-Run this step only if `gh` or `jq` was reported missing in Step 1, or if the user selected option A or B in Step 2 (GitHub repo creation).
+Run this step only if `gh` or `jq` was reported missing in Step 1, or if the user selected option A in Step 2 (GitHub repo creation).
 
 ### Fix Homebrew permission (if /usr/local/share/info not writable)
 
@@ -188,7 +187,7 @@ Then wire HTTPS credentials:
 gh auth setup-git
 ```
 
-### Create GitHub repo (if user chose option A or B in Step 2)
+### Create GitHub repo (if user chose option A in Step 2)
 
 First verify authentication:
 
@@ -197,24 +196,17 @@ gh auth status
 gh auth setup-git
 ```
 
-For option A, verify the name is available, create the private Apollo repository, and capture its HTTPS URL:
-
-```bash
-gh repo view apolloio/<name>-vault
-# Continue only when the command confirms the repository does not already exist.
-gh repo create apolloio/<name>-vault --private --description "Git-backed Obsidian memory vault"
-REMOTE_URL="https://github.com/apolloio/<name>-vault.git"
-```
-
-If the repository already exists, **STOP** and ask whether to use it as an existing repository or choose a new name. If creation fails because the user lacks organization permission, **STOP** and offer: retry after access is fixed, choose a new name, choose the personal-private option, provide an existing URL, or continue local-only. Never choose a fallback for the user.
-
-For option B, resolve the authenticated user, create a private personal repository, and capture its HTTPS URL:
+For option A, resolve the authenticated user, create a private personal repository, and capture its HTTPS URL:
 
 ```bash
 GH_USER=$(gh api user --jq .login)
+gh repo view ${GH_USER}/<name>-vault
+# Continue only when the command confirms the repository does not already exist.
 gh repo create ${GH_USER}/<name>-vault --private --description "Git-backed Obsidian memory vault"
 REMOTE_URL="https://github.com/${GH_USER}/<name>-vault.git"
 ```
+
+If the repository already exists, **STOP** and ask whether to use it as an existing repository or choose a new name. If creation fails, **STOP** and offer: retry, choose a new name, provide an existing URL, or continue local-only. Never choose a fallback for the user.
 
 Use `$REMOTE_URL` as the `--remote` argument in Step 4.
 
