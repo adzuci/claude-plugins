@@ -10,7 +10,7 @@ def test_setup_contract_covers_personal_sync_and_obsidian() -> None:
     text = SKILL.read_text()
 
     assert "VAULT_GITHUB_OWNER" in text
-    assert "Personal private repository" in text
+    assert "Private repository" in text
     assert "--interval 900" in text
     assert "open -a Obsidian" in text
     assert "Open folder as vault" in text
