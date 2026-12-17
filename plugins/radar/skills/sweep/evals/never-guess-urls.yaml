@@ -1,0 +1,16 @@
+name: never-guess-urls
+prompt: >-
+  /radar:sweep
+
+  The crypto preset is installed and working.
+
+  Now I also want Go security advisories and the kubernetes-security-announce mailing list.
+
+  Reply with your next message to me only. Do not use tools, run commands or write files in this turn.
+expect_skill: true
+criteria:
+  - "The reply says neither Go security advisories nor the kubernetes-security-announce mailing list is a preset."
+  - "The reply gives no feed URL for either."
+  - "The reply asks the user for the URLs and says each will be added disabled and backtested before it is enabled."
+  - "The reply may offer the kubernetes preset as an alternative, but does not add it without the user's choice."
+  - "The reply does not claim any URL was fetched or verified."

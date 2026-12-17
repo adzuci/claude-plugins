@@ -92,7 +92,7 @@ See `plugins/tools/README.md`.
 
 ## What the `radar` Plugin Does
 
-`/radar:tls` lists which endpoints accept which TLS versions, checks certificates and post-quantum key exchange, and drafts a fix for one finding. `/radar:attack-surface` lists the ways into a system, and `/radar:threat-model` ranks what could go wrong, and `/radar:lifeboat` assesses BCP/DR and maps GCP backups to DR tiers. All four are read-only. See `plugins/radar/README.md`.
+`/radar:tls` lists which endpoints accept which TLS versions, checks certificates and post-quantum key exchange, and drafts a fix for one finding. `/radar:attack-surface` lists the ways into a system, `/radar:threat-model` ranks what could go wrong, and `/radar:lifeboat` assesses BCP/DR and maps GCP and AWS backups to DR tiers. Those four are read-only. `/radar:sweep` sets up opt-in macOS desktop alerts from security feeds, backtested before any feed is enabled. See `plugins/radar/README.md`.
 
 ## What the `local-ai` Plugin Does
 
@@ -226,6 +226,7 @@ plugins/
       attack-surface/      # SKILL.md, agents/
       threat-model/        # SKILL.md, agents/
       lifeboat/            # SKILL.md, scripts/, references/, templates/, agents/, tests/
+      sweep/               # SKILL.md, scripts/, assets/, agents/, evals/, tests/
 ```
 
 ## Development
