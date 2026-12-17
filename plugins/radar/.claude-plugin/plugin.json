@@ -1,7 +1,7 @@
 {
   "name": "radar",
-  "version": "0.3.0",
-  "description": "Security checks for systems you run: a TLS inventory, an attack surface list, a threat model and opt-in desktop alerts from security feeds.",
+  "version": "0.4.0",
+  "description": "Security and resilience checks for systems you run: a TLS inventory, an attack surface list, a threat model, a BCP/DR assessment that maps GCP and AWS backups to DR tiers, and opt-in desktop alerts from security feeds.",
   "author": {
     "name": "adzuci"
   }

@@ -1,0 +1,7 @@
+# Map resources (glob on name) to DR tiers. Labels dr-tier/criticality are used as fallback.
+resources:
+  "prod-payments-*": 0
+  "prod-api-db": 1
+  "prod-*": 2
+  "analytics-*": 3
+  "sandbox-*": 4
