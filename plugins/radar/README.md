@@ -54,7 +54,7 @@ The AWS, Google Cloud, Cloudflare, Orca and subfinder code has been tested only 
 
 - It only reads Google Cloud and AWS: `scripts/gcp_inventory.sh` and `scripts/aws_inventory.sh` run list and describe commands, never restores or changes.
 - It needs viewer roles (for example `roles/viewer`, `roles/backupdr.viewer`). Collectors for disabled APIs are skipped and logged.
-- With Glean (or, failing that, Confluence/Notion, Google Drive or Slack) connected it also builds a data store register (owner, backup mechanism, retention, restore docs) from Glean and GitHub, and suggests who to ask about unclear rows; it never messages anyone. `scripts/analyze.py` flags configuration gaps; process, restore testing and dependencies are checked by hand from `references/risk-checks.md`.
+- With an enterprise search tool such as Glean (or, failing that, Confluence/Notion, Google Drive or Slack) connected it also builds a data store register (owner, backup mechanism, retention, restore docs) from that search tool and GitHub, and suggests who to ask about unclear rows; it never messages anyone. `scripts/analyze.py` flags configuration gaps; process, restore testing and dependencies are checked by hand from `references/risk-checks.md`.
 - The collector has been tested only against fakes. Check its first results by hand.
 
 ## What the sweep skill installs

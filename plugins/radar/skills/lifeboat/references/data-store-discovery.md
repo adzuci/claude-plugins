@@ -1,4 +1,4 @@
-# Data Store Discovery: GitHub + Glean
+# Data Store Discovery: GitHub + enterprise search
 
 ## GitHub (read-only)
 Limit to the company's org: `gh search code --owner ORG "<query>"`.
@@ -13,7 +13,7 @@ Limit to the company's org: `gh search code --owner ORG "<query>"`.
 
 Owner from history: `gh api "repos/ORG/REPO/commits?path=PATH&per_page=20" --jq '.[].author.login' | sort | uniq -c | sort -rn`.
 
-## Glean (only if Glean tools are present)
+## Enterprise search, for example Glean (only if such a tool is present)
 Search per data store name and per team. Useful queries:
 - `"<db name>" backup`, `"<db name>" restore`, `"<db name>" runbook`
 - `disaster recovery plan`, `business continuity plan`, `BIA`, `RTO RPO`

@@ -4,7 +4,7 @@ Confidence: **High** = seen in live config · **Medium** = in IaC or a current d
 
 | Data store | Type | Location / project | Env | Tier | Owner (team / person) | Backup mechanism | Frequency / RPO | Retention | Immutable? | Cross-region copy | Restore doc | Last restore test | Confidence | Sources |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| prod-orders (example) | Cloud SQL Postgres | proj-prod / us-central1 | prod | 1 | Payments / J. Doe | Automated backups + PITR | daily + 7d PITR | 30 backups | No | No | [Runbook](link) | ? | Medium | GCP inventory; infra/terraform/sql.tf:42; Glean: "Orders DB restore" |
+| prod-orders (example) | Cloud SQL Postgres | proj-prod / us-central1 | prod | 1 | Payments / J. Doe | Automated backups + PITR | daily + 7d PITR | 30 backups | No | No | [Runbook](link) | ? | Medium | GCP inventory; infra/terraform/sql.tf:42; Search: "Orders DB restore" |
 
 ## Open questions
 
