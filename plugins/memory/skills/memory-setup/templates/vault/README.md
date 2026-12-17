@@ -43,7 +43,7 @@ folder-as-vault selection in its UI.
 
 ## Git and privacy
 
-The default setup uses a private personal GitHub repository. Never make this repository public without
+The default setup uses a private GitHub repository under the owner set in `VAULT_GITHUB_OWNER`, or under your own username when it is unset. Never make this repository public without
 reviewing every file and its git history.
 
 With a remote configured, setup enables two complementary 15-minute sync paths:

@@ -97,7 +97,7 @@ Ask the user the following in one message:
 1. **Vault name** — will become `<name>-vault` on disk (e.g., `work` → `work-vault`)
 1. **Parent directory** — where to create the vault (default: `~/code`)
 1. **Git remote** — choose one:
-   - **A) Personal private repository** — create `<github-user>/<name>-vault`; recommended and the default
+   - **A) Private repository** — create `<owner>/<name>-vault`, where `<owner>` is the value of the `VAULT_GITHUB_OWNER` environment variable (a user or an organization), or your own GitHub username when it is unset; recommended and the default
    - **B) Existing repository URL** — paste an HTTPS or SSH remote URL
    - **C) Local-only for now** — no remote; you can add one later with `git remote add origin <URL>`
 
@@ -196,14 +196,14 @@ gh auth status
 gh auth setup-git
 ```
 
-For option A, resolve the authenticated user, create a private personal repository, and capture its HTTPS URL:
+For option A, resolve the owner from `VAULT_GITHUB_OWNER` (falling back to the authenticated user), create a private repository, and capture its HTTPS URL:
 
 ```bash
-GH_USER=$(gh api user --jq .login)
-gh repo view ${GH_USER}/<name>-vault
+VAULT_OWNER=${VAULT_GITHUB_OWNER:-$(gh api user --jq .login)}
+gh repo view ${VAULT_OWNER}/<name>-vault
 # Continue only when the command confirms the repository does not already exist.
-gh repo create ${GH_USER}/<name>-vault --private --description "Git-backed Obsidian memory vault"
-REMOTE_URL="https://github.com/${GH_USER}/<name>-vault.git"
+gh repo create ${VAULT_OWNER}/<name>-vault --private --description "Git-backed Obsidian memory vault"
+REMOTE_URL="https://github.com/${VAULT_OWNER}/<name>-vault.git"
 ```
 
 If the repository already exists, **STOP** and ask whether to use it as an existing repository or choose a new name. If creation fails, **STOP** and offer: retry, choose a new name, provide an existing URL, or continue local-only. Never choose a fallback for the user.
