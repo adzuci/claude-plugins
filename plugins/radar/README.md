@@ -1,6 +1,6 @@
 # Radar
 
-`radar` checks the security of systems you run. It has four skills: a TLS inventory, an attack surface list, a threat model and opt-in desktop alerts from security feeds. The first three are read-only.
+`radar` checks the security and resilience of systems you run. It has five skills: a TLS inventory, an attack surface list, a threat model, a BCP/DR assessment and opt-in desktop alerts from security feeds. All but the alerts are read-only.
 
 ## Install
 
@@ -31,6 +31,7 @@ Then run `/radar:tls setup`. It lists the tools the TLS skill needs and how to i
 | `/radar:attack-surface <repo>` | List the entry points, who can reach each one and what authentication it has. |
 | `/radar:attack-surface <repo> --since main` | List only the exposure a branch adds, removes or changes. |
 | `/radar:threat-model <repo or design doc>` | Find realistic attack paths, check the existing controls and rank what to fix. |
+| `/radar:lifeboat <gcp projects, aws accounts or DR docs>` | Score the BCP/DR program, map GCP and AWS backups to DR tiers (RTO/RPO), list every data store with owner, retention and restore docs, and rank the risks. Writes an HTML report; add `--markdown` for Markdown. |
 | `/radar:sweep` | Set up macOS desktop alerts from security RSS or Atom feeds, with a backtest before any feed is enabled. |
 | `/radar:sweep add <name> <url>` | Add a custom feed. It is saved disabled and backtested, then enabled only on your yes. |
 | `/radar:sweep history` | Show the last alerts with the time each fired and its link. |
@@ -48,6 +49,13 @@ Then run `/radar:tls setup`. It lists the tools the TLS skill needs and how to i
 Get the owner's permission before you scan hosts that are not yours.
 
 The AWS, Google Cloud, Cloudflare, Orca and subfinder code has been tested only against fakes. Check its first results by hand.
+
+## What the BCP/DR skill does and does not do
+
+- It only reads Google Cloud and AWS: `scripts/gcp_inventory.sh` and `scripts/aws_inventory.sh` run list and describe commands, never restores or changes.
+- It needs viewer roles (for example `roles/viewer`, `roles/backupdr.viewer`). Collectors for disabled APIs are skipped and logged.
+- With Glean (or, failing that, Confluence/Notion, Google Drive or Slack) connected it also builds a data store register (owner, backup mechanism, retention, restore docs) from Glean and GitHub, and suggests who to ask about unclear rows; it never messages anyone. `scripts/analyze.py` flags configuration gaps; process, restore testing and dependencies are checked by hand from `references/risk-checks.md`.
+- The collector has been tested only against fakes. Check its first results by hand.
 
 ## What the sweep skill installs
 
@@ -72,4 +80,4 @@ rm -r "$HOME/.local/share/radar-sweep" "$HOME/.config/radar-sweep" "$HOME/.local
 python3 -m pytest plugins/radar -q
 ```
 
-The tests cover the TLS and sweep skills. They use recorded output, servers on 127.0.0.1 and fake feeds, with no network.
+The tests cover the TLS, lifeboat and sweep skills. They use recorded output, servers on 127.0.0.1, sample cloud inventories and fake feeds, with no network.

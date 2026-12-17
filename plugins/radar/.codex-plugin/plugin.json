@@ -1,13 +1,13 @@
 {
   "name": "radar",
-  "version": "0.3.0",
-  "description": "Security checks for systems you run: a TLS inventory, an attack surface list, a threat model and opt-in desktop alerts from security feeds.",
+  "version": "0.4.0",
+  "description": "Security and resilience checks for systems you run: a TLS inventory, an attack surface list, a threat model, a BCP/DR assessment that maps GCP and AWS backups to DR tiers, and opt-in desktop alerts from security feeds.",
   "repository": "https://github.com/adzuci/claude-plugins",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "Radar",
-    "shortDescription": "TLS inventory, attack surface and threat model",
+    "shortDescription": "TLS inventory, attack surface, threat model, BCP/DR",
     "developerName": "Adzuci",
     "category": "Productivity",
     "brandColor": "#1D4ED8"
