@@ -97,8 +97,8 @@ Ask the user the following in one message:
 1. **Vault name** — will become `<name>-vault` on disk (e.g., `work` → `work-vault`)
 1. **Parent directory** — where to create the vault (default: `~/code`)
 1. **Git remote** — choose one:
-   - **A) Private `example-org/<name>-vault`** — recommended and the default for work vaults; requires permission to create private repositories in the `example-org` organization
-   - **B) Personal private repository** — create `<github-user>/<name>-vault`; use this for personal notes that should not live in the organization
+   - **A) Organization private repository** — create `<org>/<name>-vault` in a GitHub organization the user names; requires permission to create private repositories there
+   - **B) Personal private repository** — recommended default; create `<github-user>/<name>-vault`
    - **C) Existing repository URL** — paste an HTTPS or SSH remote URL
    - **D) Local-only for now** — no remote; you can add one later with `git remote add origin <URL>`
 
@@ -197,13 +197,13 @@ gh auth status
 gh auth setup-git
 ```
 
-For option A, verify the name is available, create the private repository, and capture its HTTPS URL:
+For option A, verify the name is available, create the private organization repository, and capture its HTTPS URL:
 
 ```bash
-gh repo view example-org/<name>-vault
+gh repo view <org>/<name>-vault
 # Continue only when the command confirms the repository does not already exist.
-gh repo create example-org/<name>-vault --private --description "Git-backed Obsidian memory vault"
-REMOTE_URL="https://github.com/example-org/<name>-vault.git"
+gh repo create <org>/<name>-vault --private --description "Git-backed Obsidian memory vault"
+REMOTE_URL="https://github.com/<org>/<name>-vault.git"
 ```
 
 If the repository already exists, **STOP** and ask whether to use it as an existing repository or choose a new name. If creation fails because the user lacks organization permission, **STOP** and offer: retry after access is fixed, choose a new name, choose the personal-private option, provide an existing URL, or continue local-only. Never choose a fallback for the user.
