@@ -32,7 +32,7 @@ def test_scaffold_includes_root_readme(
     assert result["remote"] == "https://github.com/example-org/platform-vault.git"
     assert "Open folder as vault" in readme
     assert "15 minutes" in readme
-    assert "example-org" in readme
+    assert "private" in readme
     assert (vault / "index.md").exists()
 
 
