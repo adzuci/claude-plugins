@@ -49,7 +49,7 @@ claude plugin install memory@adzuci-plugins
 The default Claude Code path sets up:
 
 - A local Obsidian vault under a user-selected parent directory, including a root `README.md` with the operating model, folder map, sync details, privacy guidance, and recovery commands
-- A private GitHub remote: `example-org/<name>-vault` is the recommended default for work vaults, with explicit personal-private, existing-remote, and local-only alternatives
+- A private GitHub remote: a personal private repository by default, with organization-private, existing-remote, and local-only alternatives
 - `claudian` and `obsidian-git` as Obsidian community plugins
 - A `SessionEnd` hook in `~/.claude/settings.json`
 - A managed memory block in `~/.claude/CLAUDE.md`

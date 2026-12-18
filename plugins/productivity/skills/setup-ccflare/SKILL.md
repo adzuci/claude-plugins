@@ -30,7 +30,7 @@ Make clear that ccflare is optional. The memory plugin already extracts per-mode
 
 ## Install
 
-Before execution, inspect the pinned public image and upstream release notes when practical. Summarize the image version, privacy boundary, and material writes. The public setup does not include a separate isolation layer: better-ccflare receives live requests directly. Do not describe this as equivalent to that hardened architecture.
+Before execution, inspect the pinned public image and upstream release notes when practical. Summarize the image version, privacy boundary, and material writes. better-ccflare receives live requests directly, with no separate isolation layer in front of it. Do not describe it as hardened.
 
 After confirmation, run:
 
