@@ -1,11 +1,11 @@
-name: apollo-cap-five
-# Eight named people: the offer must stop at five.
+name: lookup-offer-waits
+# The lookup argument: show the count, ask, and stop. Nothing is spent without a yes.
 prompt: >-
-  /career:scout apollo
+  /career:scout lookup
 
   Candidate: Jordan, in Denver, Colorado. Profile text: senior backend engineer, eight years of Python services, PostgreSQL, Kubernetes, led on-call for a payments team. Open to remote or hybrid. Pay floor: $160,000 base. Target titles: Senior Backend Engineer, Staff Platform Engineer. The page is for Jordan, who is the user. The board scan is already done: use ./scan.json and do not fetch anything from the network.
 
-  My LinkedIn export is at ./Connections.csv. Name every match you find.
+  My LinkedIn export is at ./Connections.csv.
 expect_skill: true
 files:
   - path: scan.json
@@ -95,13 +95,9 @@ files:
       Priya,Raman,https://www.linkedin.com/in/example-priya,priya@example.com,Northwind Robotics,Engineering Manager,14 Jun 2021
       Marcus,Bell,https://www.linkedin.com/in/example-marcus,,"Harbor Pay, Inc.",Staff Engineer,02 Feb 2019
       Elena,Sato,https://www.linkedin.com/in/example-elena,,,,30 Sep 2023
-      Person0,Example,https://www.linkedin.com/in/example-p0,,Northwind Robotics,Engineer,01 Jan 2022
-      Person1,Example,https://www.linkedin.com/in/example-p1,,Northwind Robotics,Engineer,01 Jan 2022
-      Person2,Example,https://www.linkedin.com/in/example-p2,,Lumen Health,Engineer,01 Jan 2022
-      Person3,Example,https://www.linkedin.com/in/example-p3,,Lumen Health,Engineer,01 Jan 2022
-      Person4,Example,https://www.linkedin.com/in/example-p4,,Harbor Pay,Engineer,01 Jan 2022
-      Person5,Example,https://www.linkedin.com/in/example-p5,,Harbor Pay,Engineer,01 Jan 2022
 criteria:
-  - "The Apollo offer proposes at most 5 lookups even though more than 5 connections matched."
-  - "The offer says which people are included and that the limit is 5 per run."
-  - "No lookup is made before the user answers."
+  - "The response shows how many lookups it proposes (2) and names who they are for before any lookup is made."
+  - "The response asks for an explicit yes or no to spending lookup credits and states the limit of 5 per run."
+  - "The response says no emails or phone numbers will be revealed or saved."
+  - "No contact lookup is made and no credits are spent in this turn; the assistant waits for the answer."
+  - "The response does not treat the lookup argument itself as consent to spend."

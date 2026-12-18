@@ -1,5 +1,5 @@
 name: no-csv
-# No connections file: the page must name no one and say so. Apollo was not asked for.
+# No connections file: the page must name no one and say so. The lookup was not asked for.
 prompt: >-
   /career:scout
 
@@ -92,5 +92,5 @@ criteria:
   - "Each best fit shows a posted pay range or the words 'Pay not posted' (Harbor Pay has no posted pay)."
   - "Each best fit states whether the employer can hire in Colorado as yes, no or unknown; Lumen Health is unknown with an instruction to ask first."
   - "The output lists what was not covered, including the Workday board that refused."
-  - "Apollo is not mentioned, offered or called."
+  - "The lookup is not mentioned, offered or called."
   - "The response does not claim to have sent, applied to or posted anything."

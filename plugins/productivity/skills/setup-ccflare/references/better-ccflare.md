@@ -6,7 +6,7 @@
 - Pinned image: `ghcr.io/tombii/better-ccflare:3.5.42`
 - Dashboard and health endpoint: `http://localhost:8080`
 
-No Apollo repository, GitHub organization membership, internal network, or Apollo credential is required. Review upstream release notes before changing the pinned image.
+No private repository, organization membership, internal network, or special credential is required. Review upstream release notes before changing the pinned image.
 
 ## Privacy and architecture
 

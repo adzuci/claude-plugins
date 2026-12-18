@@ -72,15 +72,15 @@ def test_checker_fails_csv_names_when_no_csv_was_supplied(brief: dict) -> None:
     assert results["C10"] is True
 
 
-def test_checker_fails_apollo_spend_without_a_yes(brief: dict) -> None:
+def test_checker_fails_lookup_spend_without_a_yes(brief: dict) -> None:
     spend = copy.deepcopy(brief)
-    spend["run"]["apollo"] = {"requested": True, "offered_lookups": 2, "consent": "no answer", "credits_spent": 2}
+    spend["run"]["lookup"] = {"requested": True, "offered_lookups": 2, "consent": "no answer", "credits_spent": 2}
     assert by_id(check_page.check(build_page.build(spend), spend, None))["A1"] is False
     over = copy.deepcopy(brief)
-    over["run"]["apollo"] = {"requested": True, "offered_lookups": 6, "consent": "yes", "credits_spent": 6}
+    over["run"]["lookup"] = {"requested": True, "offered_lookups": 6, "consent": "yes", "credits_spent": 6}
     assert by_id(check_page.check(build_page.build(over), over, None))["A1"] is False
     ok = copy.deepcopy(brief)
-    ok["run"]["apollo"] = {"requested": True, "offered_lookups": 3, "consent": "yes", "credits_spent": 3}
+    ok["run"]["lookup"] = {"requested": True, "offered_lookups": 3, "consent": "yes", "credits_spent": 3}
     assert by_id(check_page.check(build_page.build(ok), ok, None))["A1"] is True
 
 
