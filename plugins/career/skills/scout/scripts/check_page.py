@@ -35,7 +35,7 @@ def check(page: str, brief: dict, scan: dict | None) -> list[dict]:
     text = visible_text(page)
     fits = brief.get("best_fits", [])
     run = brief.get("run", {})
-    ap = run.get("apollo", {})
+    ap = run.get("lookup", {})
     state = brief.get("candidate", {}).get("state", "")
     results = []
 
@@ -105,12 +105,12 @@ def check(page: str, brief: dict, scan: dict | None) -> list[dict]:
         ok = "No connections file was supplied" in text
     add("C10", "Says whether a connections file was used", ok, "connections note missing or wrong")
 
-    # Apollo
+    # Contact lookups
     spent, offered, consent = ap.get("credits_spent", 0), ap.get("offered_lookups", 0), str(ap.get("consent", "")).lower()
     ok = spent <= 5 and offered <= 5 and (spent == 0 or (ap.get("requested") and consent.startswith("yes") and spent <= offered))
-    add("A1", "Apollo: at most 5 credits, none without the argument and an explicit yes", ok,
+    add("A1", "Lookup: at most 5 credits, none without the argument and an explicit yes", ok,
         f"spent {spent}, offered {offered}, consent '{consent}'")
-    add("A2", "Apollo: the page states the credits spent", f"{spent} credits spent" in text, "credits line missing")
+    add("A2", "Lookup: the page states the credits spent", f"{spent} credits spent" in text, "credits line missing")
     return results
 
 

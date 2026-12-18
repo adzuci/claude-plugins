@@ -25,7 +25,7 @@ Finds three to five best-fit jobs for one person and the way in to each.
 5. Matches referral paths against your `Connections.csv`, as name, title and employer only.
 6. Writes one private page: a Claude artifact where one is available, otherwise a single self-contained HTML file.
 
-`/career:scout apollo` adds one step: it shows how many referral contacts it could confirm with Apollo, asks for an explicit yes, and spends at most 5 credits per run. It never reveals or stores emails or phone numbers.
+`/career:scout lookup` adds one step: it shows how many referral contacts it could confirm with the contact data provider, asks for an explicit yes, and spends at most 5 credits per run. It never reveals or stores emails or phone numbers.
 
 Privacy: professional facts only, no contact details on the page, and nothing is sent, applied to or posted.
 

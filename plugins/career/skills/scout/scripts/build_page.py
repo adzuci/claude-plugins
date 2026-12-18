@@ -167,8 +167,8 @@ def build(brief: dict) -> str:
     else:
         conn = ("No connections file was supplied, so no person was matched from LinkedIn. "
                 "Each referral path says where to look instead.")
-    ap = run.get("apollo", {})
-    apollo = (f"Apollo lookups: {e(ap.get('credits_spent', 0))} credits spent"
+    ap = run.get("lookup", {})
+    lookup = (f"Contact lookups: {e(ap.get('credits_spent', 0))} credits spent"
               + (f" ({e(ap.get('consent'))})." if ap.get("consent") else "."))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -188,7 +188,7 @@ Pay floor: {e(c.get('pay_floor_text') or 'not set')}. Nothing has been sent to a
 <h2 id="not-covered">What was not covered</h2>
 <ul>{not_cov or '<li>Nothing was skipped.</li>'}</ul>
 <footer><p>Professional facts only. This page holds no email addresses, phone numbers or home addresses.
-Nothing has been sent, applied to or posted. {apollo}</p>
+Nothing has been sent, applied to or posted. {lookup}</p>
 <p>Pay and dates are what each employer posted on {e(brief['date_read'])}. Postings change: read the posting before you act.</p></footer>
 </main></body></html>
 """

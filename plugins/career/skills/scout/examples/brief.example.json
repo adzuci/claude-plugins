@@ -135,7 +135,7 @@
   "run": {
     "connections_csv": true,
     "connections_rows": 640,
-    "apollo": {
+    "lookup": {
       "requested": false,
       "offered_lookups": 0,
       "consent": "not requested",

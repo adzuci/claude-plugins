@@ -5,7 +5,7 @@ description: Install, verify, or troubleshoot public better-ccflare on macOS for
 
 # ccflare Setup
 
-Set up the public, MIT-licensed [tombii/better-ccflare](https://github.com/tombii/better-ccflare) image with a self-contained, idempotent MVP flow. This flow does not require Apollo GitHub, network, or employee access.
+Set up the public, MIT-licensed [tombii/better-ccflare](https://github.com/tombii/better-ccflare) image with a self-contained, idempotent MVP flow. This flow does not require private repositories, internal networks, or employer access.
 
 > **Test status:** The packaged `/setup-ccflare` flow (`/productivity:setup-ccflare` when installed as a plugin) has not yet been tested end to end from this repository location. Its script has received static checks only. State this before installation and report exactly what was verified.
 
