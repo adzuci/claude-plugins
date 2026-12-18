@@ -43,10 +43,9 @@ folder-as-vault selection in its UI.
 
 ## Git and privacy
 
-The default work setup uses a private repository in the `apolloio` GitHub
-organization. Personal or sensitive non-company notes should use the personal
-private-repository option instead. Never make this repository public without
-reviewing every file and its git history.
+Keep this repository private. Use a personal private repository for personal
+notes and an organization repository only for notes that belong there. Never
+make this repository public without reviewing every file and its git history.
 
 With a remote configured, setup enables two complementary 15-minute sync paths:
 the Obsidian Git plugin while Obsidian is open and a headless scheduler for

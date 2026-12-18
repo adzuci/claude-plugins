@@ -14,7 +14,7 @@ better-ccflare is the client-facing reverse proxy and is in the live request pat
 
 It still processes sensitive Claude request and response content in memory and persists credentials plus operational analytics. Treat its SQLite data, Docker volume, logs, and exports as private. Do not expose the dashboard beyond localhost or copy analytics into a report unless the user explicitly requests it.
 
-This public-only flow deliberately omits Apollo's private Guard isolation layer. Do not imply that the two architectures have the same security boundary.
+This flow has no separate isolation layer in front of better-ccflare. Do not imply that it does.
 
 ## Test status
 

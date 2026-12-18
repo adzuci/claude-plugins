@@ -97,12 +97,12 @@ Ask the user the following in one message:
 1. **Vault name** — will become `<name>-vault` on disk (e.g., `work` → `work-vault`)
 1. **Parent directory** — where to create the vault (default: `~/code`)
 1. **Git remote** — choose one:
-   - **A) Private `apolloio/<name>-vault`** — recommended and the default for Apollo work vaults; requires permission to create private repositories in the `apolloio` organization
-   - **B) Personal private repository** — create `<github-user>/<name>-vault`; use this for personal notes that should not live in the Apollo organization
+   - **A) Organization private repository** — create `<org>/<name>-vault` in a GitHub organization the user names; requires permission to create private repositories there
+   - **B) Personal private repository** — recommended default; create `<github-user>/<name>-vault`
    - **C) Existing repository URL** — paste an HTTPS or SSH remote URL
    - **D) Local-only for now** — no remote; you can add one later with `git remote add origin <URL>`
 
-   All repositories created by this skill are private. Never create a public vault repository. Do not silently fall back from the Apollo organization to the user's personal account if organization creation fails. Default to HTTPS remotes; only use SSH if the user explicitly provides an SSH URL (`ssh://` or `git@`).
+   All repositories created by this skill are private. Never create a public vault repository. Do not silently fall back from the organization to the user's personal account if organization creation fails. Default to HTTPS remotes; only use SSH if the user explicitly provides an SSH URL (`ssh://` or `git@`).
 1. **Scheduled sync** — for any remote choice, default to **Enable every 15 minutes**. Allow **Disable** or a custom interval. Local-only defaults to disabled.
 1. **Obsidian install** — if Obsidian was not found in Step 1, confirm whether to install it automatically (macOS: direct DMG download from GitHub; Linux/Windows: manual download path).
 
@@ -197,13 +197,13 @@ gh auth status
 gh auth setup-git
 ```
 
-For option A, verify the name is available, create the private Apollo repository, and capture its HTTPS URL:
+For option A, verify the name is available, create the private organization repository, and capture its HTTPS URL:
 
 ```bash
-gh repo view apolloio/<name>-vault
+gh repo view <org>/<name>-vault
 # Continue only when the command confirms the repository does not already exist.
-gh repo create apolloio/<name>-vault --private --description "Git-backed Obsidian memory vault"
-REMOTE_URL="https://github.com/apolloio/<name>-vault.git"
+gh repo create <org>/<name>-vault --private --description "Git-backed Obsidian memory vault"
+REMOTE_URL="https://github.com/<org>/<name>-vault.git"
 ```
 
 If the repository already exists, **STOP** and ask whether to use it as an existing repository or choose a new name. If creation fails because the user lacks organization permission, **STOP** and offer: retry after access is fixed, choose a new name, choose the personal-private option, provide an existing URL, or continue local-only. Never choose a fallback for the user.
